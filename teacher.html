@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IELTS Writing 검토실 · WonderSpeak</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="charts.js"></script>
+<script src="bank-task1.js"></script>
+<script src="bank-task2.js"></script>
+<style>
+:root{--blue:#0c70f2;--blue-d:#0957bd;--blue-l:#e8f1fe;--orange:#ffae6a;--orange-d:#f28b3c;--orange-l:#fff3e8;--ink:#0f172a;--sub:#475569;--mute:#94a3b8;--line:#e5e9f0;--bg:#f6f8fb;--green:#1fa971;--green-l:#e7f7ef;--red:#e5484d;--red-l:#fdecec}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+button{font-family:inherit;cursor:pointer} input,select,textarea{font-family:inherit;font-size:14px}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+.logo{font-weight:900;font-size:17px} .logo b{color:var(--blue)} .logo span{color:var(--orange-d)} .logo em{font-style:normal;color:var(--sub);font-size:13px;font-weight:600;margin-left:6px}
+.wrap{display:grid;grid-template-columns:300px 1fr;min-height:calc(100vh - 54px)}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}}
+.side{background:#fff;border-right:1px solid var(--line);padding:14px;overflow:auto;max-height:calc(100vh - 54px);position:sticky;top:54px}
+.item{padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer;background:#fff}
+.item:hover{border-color:var(--blue)} .item.on{border-color:var(--blue);background:var(--blue-l)}
+.item b{font-size:14.5px} .item .m{font-size:12px;color:var(--sub);margin-top:3px}
+.st{font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;float:right}
+.st.new{background:var(--orange-l);color:#a85412} .st.done{background:var(--green-l);color:var(--green)} .st.mid{background:var(--blue-l);color:var(--blue)}
+.main{padding:20px;max-width:1100px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+h2{margin:0 0 4px;font-size:20px} h3{margin:0 0 10px;font-size:15.5px}
+.muted{color:var(--sub)} .small{font-size:12.5px}
+.btn{border:none;border-radius:10px;padding:9px 14px;font-weight:700;font-size:13.5px;background:var(--blue);color:#fff}
+.btn:hover{background:var(--blue-d)} .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)} .btn.ghost:hover{border-color:var(--blue)}
+.btn.orange{background:var(--orange);color:#3b2410} .btn.green{background:var(--green)} .btn.red{background:#fff;color:var(--red);border:1.5px solid #f3c2c3}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ans{white-space:pre-wrap;line-height:1.8;font-size:15px;background:#fbfcfe;border:1px solid var(--line);border-radius:12px;padding:14px}
+.crit{display:grid;grid-template-columns:repeat(4,1fr);gap:10px} @media (max-width:760px){.crit{grid-template-columns:1fr 1fr}}
+.crit>div{border:1.5px solid var(--line);border-radius:12px;padding:10px}
+.crit label{font-size:12px;font-weight:800;color:var(--blue)} .crit select{width:100%;margin:6px 0;padding:7px;border:1.5px solid var(--line);border-radius:8px;font-weight:800;font-size:16px}
+.crit .ai{font-size:11.5px;color:var(--mute)}
+textarea.ed,input.ed{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;line-height:1.6;outline:none;resize:vertical}
+textarea.ed:focus,input.ed:focus{border-color:var(--blue)}
+.lab{font-size:12.5px;font-weight:800;margin:12px 0 5px;display:block}
+.corr{display:grid;grid-template-columns:22px 1fr 1fr 1fr 28px;gap:6px;align-items:start;margin-bottom:6px}
+.corr input[type=checkbox]{margin-top:10px;accent-color:var(--blue);width:16px;height:16px}
+.x{background:none;border:none;color:var(--mute);font-size:18px;padding:6px}
+.overall{font-size:44px;font-weight:900;color:var(--orange-d);line-height:1}
+.login{max-width:380px;margin:80px auto}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:60}
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.5);display:flex;align-items:flex-start;justify-content:center;z-index:50;padding:24px;overflow:auto}
+.modal{background:#fff;border-radius:16px;padding:18px;max-width:820px;width:100%}
+.modal img{width:100%;border:1px solid var(--line);border-radius:10px}
+/* 성적표 */
+#rc{position:absolute;left:0;top:0;z-index:-5}
+.rc{width:720px;background:#fff;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#0f172a}
+.rc .hd{background:linear-gradient(135deg,#0c70f2,#4c97f8);color:#fff;padding:26px 30px 22px}
+.rc .hd .t{font-size:13px;font-weight:700;opacity:.9;letter-spacing:.3px} .rc .hd .n{font-size:26px;font-weight:900;margin-top:4px}
+.rc .hd .m{font-size:13px;opacity:.9;margin-top:4px}
+.rc .score{display:flex;gap:22px;align-items:center;padding:22px 30px 6px}
+.rc .big{text-align:center;min-width:130px} .rc .big .v{font-size:64px;font-weight:900;color:#f28b3c;line-height:1;letter-spacing:-2px} .rc .big .l{font-size:12px;font-weight:800;color:#475569;margin-top:4px}
+.rc .bars{flex:1} .rc .bar{display:grid;grid-template-columns:150px 1fr 34px;gap:10px;align-items:center;margin:7px 0;font-size:13px;font-weight:700}
+.rc .bar .tr{height:10px;background:#eef2f7;border-radius:99px;overflow:hidden} .rc .bar .tr i{display:block;height:100%;background:#0c70f2;border-radius:99px}
+.rc .bar b{text-align:right;color:#0c70f2}
+.rc .sec{padding:10px 30px} .rc .sec h5{margin:0 0 7px;font-size:14px;color:#0b3e86;border-left:4px solid #ffae6a;padding-left:8px}
+.rc .sum{font-size:14px;line-height:1.65;background:#f6f9ff;border-radius:12px;padding:12px 14px}
+.rc ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.65}
+.rc .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rc .cr{font-size:13px;line-height:1.55;border:1px solid #e5e9f0;border-radius:10px;padding:9px 12px;margin-bottom:7px}
+.rc .cr s{color:#e5484d} .rc .cr .f{color:#0c7a4c;font-weight:700} .rc .cr .w{color:#64748b;font-size:12px;margin-top:2px}
+.rc .tip{background:#fff3e8;border-radius:12px;padding:11px 14px;font-size:13.5px;line-height:1.6;color:#6b3d14}
+.rc .ft{text-align:center;padding:16px 0 20px;color:#94a3b8;font-size:11px} .rc .ft img{height:22px;display:block;margin:0 auto 4px}
+</style>
+</head>
+<body>
+<div class="top"><div class="logo"><b>Wonder</b><span>Speak</span><em>IELTS Writing 검토실</em></div><div style="margin-left:auto" id="topR"></div></div>
+<div id="app"></div>
+<div id="rc"></div>
+<script>
+const CONFIG = {
+  SCRIPT_URL: "",
+  ACADEMY: "WonderSpeak"
+};
+const CRIT = { TA: ["Task Achievement", "Task Response"], CC: ["Coherence & Cohesion"], LR: ["Lexical Resource"], GRA: ["Grammatical Accuracy"] };
+const BYID = {}; [...(window.BANK?.task1 || []), ...(window.BANK?.task2 || [])].forEach(q => BYID[q.id] = q);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const $ = s => document.querySelector(s);
+let TCODE = localStorage.getItem("iw_tcode") || "", LIST = [], CUR = null, FILTER = "all";
+function toast(m) { const d = document.createElement("div"); d.className = "toast"; d.textContent = m; document.body.appendChild(d); setTimeout(() => d.remove(), 2400); }
+async function api(body) {
+  if (!CONFIG.SCRIPT_URL) throw new Error("teacher.html의 SCRIPT_URL이 비어 있어요.");
+  const r = await fetch(CONFIG.SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ ...body, tcode: TCODE }) });
+  const j = await r.json(); if (!j.ok) throw new Error(j.error || "오류"); return j;
+}
+const roundBand = x => Math.round(x * 2) / 2;
+const bandOpts = v => Array.from({ length: 19 }, (_, i) => i / 2).reverse().map(b => `<option value="${b}" ${Number(v) === b ? "selected" : ""}>${b.toFixed(1)}</option>`).join("");
+
+/* 로그인 */
+function loginView(msg) {
+  $("#app").innerHTML = `<div class="card login"><h2>선생님 로그인</h2><p class="muted small">Apps Script에 넣은 TEACHER_CODE를 입력해 주세요.</p>
+  <input class="ed" id="tc" type="password" placeholder="선생님 코드" style="margin:8px 0 10px">${msg ? `<div class="small" style="color:var(--red);margin-bottom:8px">${esc(msg)}</div>` : ""}
+  <button class="btn" style="width:100%" onclick="doLogin()">들어가기</button></div>`;
+  $("#tc").addEventListener("keydown", e => { if (e.key === "Enter") doLogin(); }); $("#tc").focus();
+}
+async function doLogin() { TCODE = $("#tc").value.trim(); try { await api({ action: "t_login" }); localStorage.setItem("iw_tcode", TCODE); start(); } catch (e) { loginView(e.message); } }
+function logout() { localStorage.removeItem("iw_tcode"); TCODE = ""; $("#topR").innerHTML = ""; loginView(); }
+
+async function start() {
+  $("#topR").innerHTML = `<button class="btn ghost" onclick="refresh()">↻ 새로고침</button> <button class="btn ghost" onclick="logout()">로그아웃</button>`;
+  $("#app").innerHTML = `<div class="wrap"><div class="side" id="side"></div><div class="main" id="main"><div class="card muted">왼쪽에서 제출을 골라 주세요.</div></div></div>`;
+  await refresh();
+}
+async function refresh() {
+  try { const j = await api({ action: "t_list" }); LIST = j.rows; renderList(); } catch (e) { if (/코드/.test(e.message)) return logout(); toast(e.message); }
+}
+function stCls(s) { return s === "발송 완료" ? "done" : s === "검토 중" ? "mid" : "new"; }
+function renderList() {
+  const rows = LIST.filter(r => FILTER === "all" || (FILTER === "todo" ? r.status !== "발송 완료" : r.status === "발송 완료"));
+  $("#side").innerHTML = `<div class="row" style="margin-bottom:10px"><select class="ed" style="flex:1" onchange="FILTER=this.value;renderList()"><option value="all" ${FILTER === "all" ? "selected" : ""}>전체 (${LIST.length})</option><option value="todo" ${FILTER === "todo" ? "selected" : ""}>보낼 것 (${LIST.filter(r => r.status !== "발송 완료").length})</option><option value="done" ${FILTER === "done" ? "selected" : ""}>발송 완료</option></select></div>
+  ${rows.length ? rows.map(r => `<div class="item ${CUR && CUR.id === r.id ? "on" : ""}" onclick="openSub('${r.id}')"><span class="st ${stCls(r.status)}">${esc(r.status || "확인 전")}</span><b>${esc(r.name)}</b><div class="m">Task ${esc(r.task)} · ${esc(r.cat)} · ${r.tband || r.band ? "밴드 " + (r.tband || r.band) : "채점 전"}</div><div class="m">${esc(r.ts)} · ${esc(r.words)} words</div></div>`).join("") : `<div class="muted small">아직 제출이 없어요.</div>`}`;
+}
+
+/* 상세 */
+async function openSub(id) {
+  $("#main").innerHTML = `<div class="card muted">불러오는 중…</div>`;
+  try { const j = await api({ action: "t_get", id }); CUR = j.row; renderList(); renderDetail(); } catch (e) { toast(e.message); }
+}
+function baseFeedback() {
+  const ai = CUR.ai || {}, t = CUR.teacher;
+  if (t) return JSON.parse(JSON.stringify(t));
+  const c = ai.criteria || {};
+  return {
+    crit: { TA: c.TA?.band ?? 6, CC: c.CC?.band ?? 6, LR: c.LR?.band ?? 6, GRA: c.GRA?.band ?? 6 },
+    critNote: { TA: c.TA?.comment || "", CC: c.CC?.comment || "", LR: c.LR?.comment || "", GRA: c.GRA?.comment || "" },
+    summary: ai.summary || "", strengths: ai.strengths || [], improvements: ai.improvements || [],
+    corrections: (ai.corrections || []).map((x, i) => ({ ...x, on: i < 3 })), vocab: ai.vocab || [], tense: ai.tense || "", next: ai.next || [], comment: ""
+  };
+}
+let FB = null;
+function renderDetail() {
+  FB = baseFeedback(); const r = CUR, q = BYID[r.qid], t1 = String(r.task) === "1";
+  $("#main").innerHTML = `
+  <div class="card"><div class="row" style="justify-content:space-between"><div><h2>${esc(r.name)}</h2><div class="muted small">${esc(r.ts)} · Task ${esc(r.task)} · ${esc(r.cat)} · ${esc(r.qid)} · ${esc(r.words)} words · ${esc(r.minutes)}분</div></div>
+  <div class="row"><button class="btn red" onclick="delSub()">🗑 삭제</button></div></div></div>
+  <div class="card"><h3>문제</h3><p style="line-height:1.6;font-weight:600;margin:0 0 10px">${esc(r.prompt)}</p>${q && q.charts ? `<details><summary class="small" style="cursor:pointer;font-weight:700;color:var(--blue)">차트 보기</summary><div style="margin-top:10px">${Charts.render(q.charts)}</div></details>` : ""}</div>
+  <div class="card"><h3>학생 답안</h3><div class="ans">${esc(r.answer)}</div></div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><h3 style="margin:0">채점 · 피드백</h3><div class="row"><span class="small muted">${r.ai ? "AI 초안: " + esc(r.ai.model || "") : "AI 초안 없음"}</span><button class="btn ghost" id="aiBtn" onclick="rerunAI()">🤖 AI 다시 분석</button></div></div>
+    <div class="row" style="margin:14px 0;gap:18px"><div><div class="small muted" style="font-weight:800">최종 밴드</div><div class="overall" id="ov"></div></div><div class="small muted" style="line-height:1.6">네 영역 점수를 바꾸면 자동으로 계산돼요.<br>${r.band != null && r.band !== "" ? "학생에게 보인 AI 예상 밴드: <b>" + esc(r.band) + "</b>" : ""}</div></div>
+    <div class="crit">${Object.keys(CRIT).map(k => `<div><label>${k} · ${t1 || k !== "TA" ? CRIT[k][0] : CRIT[k][1]}</label><select onchange="FB.crit.${k}=+this.value;calc()">${bandOpts(FB.crit[k])}</select><div class="ai">${r.ai?.criteria?.[k] ? "AI " + r.ai.criteria[k].band : ""}</div><textarea class="ed" rows="3" style="font-size:12.5px;margin-top:6px" oninput="FB.critNote.${k}=this.value">${esc(FB.critNote[k])}</textarea></div>`).join("")}</div>
+    <span class="lab">총평</span><textarea class="ed" rows="2" oninput="FB.summary=this.value">${esc(FB.summary)}</textarea>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div><span class="lab">👍 잘한 점 <span class="muted">(한 줄에 하나 · 성적표엔 앞의 2개)</span></span><textarea class="ed" rows="3" oninput="FB.strengths=lines(this.value)">${esc(FB.strengths.join("\n"))}</textarea></div>
+      <div><span class="lab">🛠 보완할 점 <span class="muted">(앞의 2개)</span></span><textarea class="ed" rows="3" oninput="FB.improvements=lines(this.value)">${esc(FB.improvements.join("\n"))}</textarea></div>
+    </div>
+    <span class="lab">✏️ 문장 교정 <span class="muted">(체크한 것 중 3개까지 성적표에 들어가요)</span></span><div id="corrs"></div><button class="btn ghost" onclick="FB.corrections.push({orig:'',fixed:'',why:'',on:true});drawCorr()">+ 교정 추가</button>
+    <span class="lab">📚 어휘 업그레이드 <span class="muted">(형식: 쓴 표현 → 더 좋은 표현 : 설명)</span></span><textarea class="ed" rows="3" oninput="FB.vocab=lines(this.value).map(parseVocab)">${esc(FB.vocab.map(v => `${v.from} → ${v.to}${v.note ? " : " + v.note : ""}`).join("\n"))}</textarea>
+    <span class="lab">⏳ 시제 포인트</span><textarea class="ed" rows="2" oninput="FB.tense=this.value">${esc(FB.tense)}</textarea>
+    <span class="lab">🎯 다음 연습 <span class="muted">(앞의 3개)</span></span><textarea class="ed" rows="3" oninput="FB.next=lines(this.value)">${esc(FB.next.join("\n"))}</textarea>
+    <span class="lab">💬 선생님 한마디</span><input class="ed" value="${esc(FB.comment)}" placeholder="예: 구조가 정말 좋아졌어요! 다음엔 Overview를 더 분명하게 써 봐요." oninput="FB.comment=this.value">
+    <div class="row" style="margin-top:16px;justify-content:flex-end">
+      <button class="btn ghost" onclick="save()">💾 저장</button>
+      <button class="btn orange" onclick="makeCard()">🖼 성적표 만들기</button>
+    </div>
+  </div>`;
+  calc(); drawCorr();
+}
+const lines = v => v.split("\n").map(s => s.trim()).filter(Boolean);
+function parseVocab(s) { const [a, rest = ""] = s.split("→"); const [b, ...n] = rest.split(":"); return { from: (a || "").trim(), to: (b || "").trim(), note: n.join(":").trim() }; }
+function calc() { FB.overall = roundBand((FB.crit.TA + FB.crit.CC + FB.crit.LR + FB.crit.GRA) / 4); $("#ov").textContent = FB.overall.toFixed(1); }
+function drawCorr() {
+  $("#corrs").innerHTML = FB.corrections.map((c, i) => `<div class="corr"><input type="checkbox" ${c.on ? "checked" : ""} onchange="FB.corrections[${i}].on=this.checked"><input class="ed" value="${esc(c.orig)}" placeholder="학생 문장" oninput="FB.corrections[${i}].orig=this.value"><input class="ed" value="${esc(c.fixed)}" placeholder="고친 문장" oninput="FB.corrections[${i}].fixed=this.value"><input class="ed" value="${esc(c.why)}" placeholder="이유" oninput="FB.corrections[${i}].why=this.value"><button class="x" onclick="FB.corrections.splice(${i},1);drawCorr()">×</button></div>`).join("") || `<div class="small muted">교정이 없어요.</div>`;
+}
+async function save(status) {
+  try { await api({ action: "t_save", id: CUR.id, teacher: FB, status: status || (CUR.status === "발송 완료" ? "발송 완료" : "검토 중") }); CUR.teacher = FB; CUR.status = status || CUR.status; const l = LIST.find(x => x.id === CUR.id); if (l) { l.status = status || (l.status === "발송 완료" ? l.status : "검토 중"); l.tband = FB.overall; } renderList(); toast("저장했어요"); } catch (e) { toast("저장 실패: " + e.message); }
+}
+async function rerunAI() {
+  const b = $("#aiBtn"); b.disabled = true; b.textContent = "분석 중… (30초~1분)";
+  try { const j = await api({ action: "t_ai", id: CUR.id }); CUR.ai = j.ai; CUR.teacher = null; renderDetail(); toast("AI 초안을 새로 채웠어요"); } catch (e) { toast("AI 실패: " + e.message); b.disabled = false; b.textContent = "🤖 AI 다시 분석"; }
+}
+async function delSub() {
+  if (!confirm(`${CUR.name}님의 제출을 삭제할까요? 시트에서도 지워져요.`)) return;
+  try { await api({ action: "t_delete", id: CUR.id }); LIST = LIST.filter(x => x.id !== CUR.id); CUR = null; renderList(); $("#main").innerHTML = `<div class="card muted">삭제했어요.</div>`; } catch (e) { toast(e.message); }
+}
+
+/* 성적표 이미지 */
+function cardHTML() {
+  const r = CUR, t1 = String(r.task) === "1", date = String(r.ts).slice(0, 10);
+  const corr = FB.corrections.filter(c => c.on && c.orig).slice(0, 3);
+  return `<div class="rc">
+    <div class="hd"><div class="t">WONDERSPEAK · IELTS WRITING 성적표</div><div class="n">${esc(r.name)} 님</div><div class="m">${esc(date)} · Task ${esc(r.task)} · ${esc(r.cat)} · ${esc(r.words)} words</div></div>
+    <div class="score"><div class="big"><div class="v">${FB.overall.toFixed(1)}</div><div class="l">OVERALL BAND</div></div>
+      <div class="bars">${Object.keys(CRIT).map(k => `<div class="bar"><span>${t1 || k !== "TA" ? CRIT[k][0] : CRIT[k][1]}</span><div class="tr"><i style="width:${FB.crit[k] / 9 * 100}%"></i></div><b>${FB.crit[k].toFixed(1)}</b></div>`).join("")}</div></div>
+    ${FB.summary ? `<div class="sec"><div class="sum">${esc(FB.summary)}</div></div>` : ""}
+    <div class="sec two"><div><h5>👍 잘한 점</h5><ul>${FB.strengths.slice(0, 2).map(s => `<li>${esc(s)}</li>`).join("")}</ul></div><div><h5>🛠 보완할 점</h5><ul>${FB.improvements.slice(0, 2).map(s => `<li>${esc(s)}</li>`).join("")}</ul></div></div>
+    ${corr.length ? `<div class="sec"><h5>✏️ 문장 교정</h5>${corr.map(c => `<div class="cr"><s>${esc(c.orig)}</s><br><span class="f">→ ${esc(c.fixed)}</span>${c.why ? `<div class="w">${esc(c.why)}</div>` : ""}</div>`).join("")}</div>` : ""}
+    ${FB.vocab.length ? `<div class="sec"><h5>📚 어휘 업그레이드</h5><ul>${FB.vocab.slice(0, 3).map(v => `<li><b>${esc(v.from)}</b> → <b style="color:#0c70f2">${esc(v.to)}</b>${v.note ? ` <span style="color:#64748b">${esc(v.note)}</span>` : ""}</li>`).join("")}</ul></div>` : ""}
+    ${FB.tense ? `<div class="sec"><h5>⏳ 시제 포인트</h5><div class="tip">${esc(FB.tense)}</div></div>` : ""}
+    ${FB.next.length ? `<div class="sec"><h5>🎯 다음 연습</h5><ul>${FB.next.slice(0, 3).map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>` : ""}
+    ${FB.comment ? `<div class="sec"><div class="tip" style="background:#e8f1fe;color:#0b3e86">💬 <b>선생님 한마디</b> · ${esc(FB.comment)}</div></div>` : ""}
+    <div class="ft"><img src="logo.png" alt="" onerror="this.remove()">WonderSpeak 원더스피크</div></div>`;
+}
+let CARD_BLOB = null;
+async function makeCard() {
+  const box = $("#rc"); box.innerHTML = cardHTML();
+  await new Promise(r => setTimeout(r, 150));
+  try {
+    const y0 = window.scrollY; window.scrollTo(0, 0);
+    const cv = await html2canvas(box.firstElementChild, { scale: 2, backgroundColor: "#ffffff", useCORS: true, scrollX: 0, scrollY: 0 });
+    window.scrollTo(0, y0);
+    const url = cv.toDataURL("image/png"); CARD_BLOB = await (await fetch(url)).blob();
+    const d = document.createElement("div"); d.className = "modal-bg"; d.id = "mbg";
+    d.innerHTML = `<div class="modal"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 style="margin:0">성적표 미리보기</h3><div class="row"><button class="btn ghost" onclick="copyCard()">📋 이미지 복사</button><a class="btn ghost" style="text-decoration:none" href="${url}" download="${esc(CUR.name)}_IELTS_Writing_성적표.png">⬇ 저장</a><button class="btn green" onclick="markSent()">✓ 발송 완료로 표시</button><button class="btn ghost" onclick="document.getElementById('mbg').remove()">닫기</button></div></div><img src="${url}"><p class="small muted">[이미지 복사] 후 PC 카톡 대화방에 Ctrl+V 하면 바로 보낼 수 있어요.</p></div>`;
+    d.addEventListener("click", e => { if (e.target === d) d.remove(); });
+    document.body.appendChild(d);
+  } catch (e) { toast("성적표 만들기 실패: " + e.message); } finally { box.innerHTML = ""; }
+}
+async function copyCard() {
+  try { await navigator.clipboard.write([new ClipboardItem({ "image/png": CARD_BLOB })]); toast("복사했어요. 카톡에 붙여 넣어 주세요"); }
+  catch (e) { toast("복사가 안 되는 브라우저예요. [저장]을 눌러 주세요"); }
+}
+async function markSent() { await save("발송 완료"); const m = $("#mbg"); if (m) m.remove(); }
+
+document.head.insertAdjacentHTML("beforeend", `<style>${Charts.CSS}</style>`);
+if (!CONFIG.SCRIPT_URL) $("#app").innerHTML = `<div class="card login"><h2>서버 연결이 필요해요</h2><p class="muted" style="line-height:1.6">teacher.html 안의 <code>SCRIPT_URL</code>에 Apps Script 웹 앱 주소를 넣어 주세요.</p></div>`;
+else if (TCODE) start(); else loginView();
+</script>
+</body>
+</html>

@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WonderSpeak IELTS Writing 연습실</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="charts.js"></script>
+<script src="bank-task1.js"></script>
+<script src="bank-task2.js"></script>
+<style>
+:root{
+  --blue:#0c70f2; --blue-d:#0957bd; --blue-l:#e8f1fe; --orange:#ffae6a; --orange-d:#f28b3c; --orange-l:#fff3e8;
+  --ink:#0f172a; --sub:#475569; --mute:#94a3b8; --line:#e5e9f0; --bg:#f6f8fb; --green:#1fa971; --green-l:#e7f7ef; --red:#e5484d; --red-l:#fdecec;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:15px}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1180px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
+.logo{font-weight:900;font-size:18px;letter-spacing:-.3px;cursor:pointer;white-space:nowrap}
+.logo b{color:var(--blue)} .logo span{color:var(--orange-d)} .logo em{font-style:normal;color:var(--sub);font-weight:600;font-size:14px;margin-left:6px}
+.top .right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;background:var(--blue-l);color:var(--blue);padding:6px 12px;border-radius:999px;font-size:14px}
+.timer.warn{background:var(--orange-l);color:#a85412} .timer.over{background:var(--red-l);color:var(--red)}
+main{max-width:1180px;margin:0 auto;padding:22px 18px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+h1{font-size:26px;letter-spacing:-.5px;margin:0 0 6px} h2{font-size:20px;margin:0 0 4px;letter-spacing:-.3px} h3{font-size:16px;margin:0 0 8px}
+.muted{color:var(--sub)} .small{font-size:13px}
+.hero{background:linear-gradient(135deg,var(--blue) 0%,#3b8cf7 60%,#5aa0ff 100%);color:#fff;border:none;padding:30px 28px}
+.hero p{margin:8px 0 0;opacity:.92;line-height:1.6}
+.hero .stat{display:inline-block;margin-top:14px;background:rgba(255,255,255,.18);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:860px){.grid4{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+.task-card{cursor:pointer;transition:.15s;position:relative;overflow:hidden}
+.task-card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 10px 26px rgba(12,112,242,.1)}
+.task-card .tag{display:inline-block;font-size:12px;font-weight:800;color:var(--blue);background:var(--blue-l);padding:4px 10px;border-radius:999px}
+.task-card.t2 .tag{color:#a85412;background:var(--orange-l)}
+.task-card h2{font-size:24px;margin:12px 0 6px}
+.task-card ul{margin:10px 0 0;padding-left:18px;color:var(--sub);line-height:1.8;font-size:14px}
+.cat{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;transition:.15s;text-align:left;width:100%}
+.cat:hover{border-color:var(--blue);background:#fbfdff}
+.cat .ic{font-size:26px} .cat b{display:block;font-size:16px;margin-top:8px} .cat small{color:var(--sub);font-size:12.5px}
+.cat .n{float:right;font-size:12px;color:var(--blue);font-weight:700;background:var(--blue-l);padding:2px 8px;border-radius:999px}
+.cat.rand{border-style:dashed;background:var(--orange-l);border-color:#ffd2ad}
+.btn{border:none;border-radius:12px;padding:12px 20px;font-weight:700;font-size:15px;background:var(--blue);color:#fff;transition:.15s;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.btn:hover{background:var(--blue-d)} .btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)} .btn.ghost:hover{border-color:var(--blue);color:var(--blue)}
+.btn.orange{background:var(--orange);color:#3b2410} .btn.orange:hover{background:#ff9c4d}
+.btn.green{background:var(--green)} .btn.sm{padding:8px 12px;font-size:13.5px;border-radius:10px}
+.btn.big{padding:16px 24px;font-size:16px;border-radius:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.crumb{display:flex;gap:6px;align-items:center;font-size:13.5px;color:var(--sub);margin-bottom:14px;flex-wrap:wrap}
+.crumb a{color:var(--blue);cursor:pointer;text-decoration:none;font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--blue-l);color:var(--blue)}
+.pill.o{background:var(--orange-l);color:#a85412} .pill.g{background:#eef1f5;color:var(--sub)}
+.qbox .guide{font-size:13px;color:var(--sub);margin-bottom:8px;font-style:italic}
+.qbox .prompt{font-size:16.5px;line-height:1.65;font-weight:600;margin:0 0 10px}
+.qbox .inst{font-size:14px;color:var(--sub);line-height:1.6;margin:0 0 14px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+@media (max-width:640px){.modes{grid-template-columns:1fr}}
+.mode{border:2px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;background:#fff;text-align:left;transition:.15s}
+.mode:hover{border-color:var(--blue);box-shadow:0 8px 20px rgba(12,112,242,.08)}
+.mode .t{font-size:18px;font-weight:800;margin:6px 0 4px} .mode p{margin:0;color:var(--sub);font-size:14px;line-height:1.6}
+.mode.p:hover{border-color:var(--orange-d)}
+/* 실전 */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.split .sticky{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto}
+@media (max-width:900px){.split{grid-template-columns:1fr}.split .sticky{position:static;max-height:none}}
+textarea.essay{width:100%;min-height:420px;border:1.5px solid var(--line);border-radius:14px;padding:16px;font-size:16px;line-height:1.75;resize:vertical;outline:none;font-family:"Pretendard",Georgia,serif}
+textarea.essay:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-l)}
+.wc{font-size:13.5px;color:var(--sub);font-weight:600} .wc b{color:var(--ink)} .wc.ok b{color:var(--green)}
+.notice{background:var(--orange-l);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;color:#6b3d14}
+.notice.blue{background:var(--blue-l);color:#0b3e86} .notice.green{background:var(--green-l);color:#0c5c3b} .notice.red{background:var(--red-l);color:#8c1c20}
+.band{font-size:64px;font-weight:900;color:var(--orange-d);line-height:1;letter-spacing:-2px}
+/* 연습 */
+.steps{display:flex;gap:8px;flex-wrap:wrap}
+.steps span{font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;background:#eef1f5;color:var(--mute)}
+.steps span.on{background:var(--blue);color:#fff} .steps span.done{background:var(--green-l);color:var(--green)}
+.switch{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;cursor:pointer;user-select:none;background:#fff;border:1.5px solid var(--line);padding:6px 12px 6px 8px;border-radius:999px}
+.switch input{display:none}
+.switch i{width:38px;height:22px;border-radius:999px;background:#cbd5e1;position:relative;transition:.15s}
+.switch i:after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.15s}
+.switch input:checked+i{background:var(--orange-d)} .switch input:checked+i:after{left:19px}
+.prog{height:8px;background:#e9edf3;border-radius:99px;overflow:hidden;margin:10px 0 4px} .prog i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),#5aa0ff);border-radius:99px;transition:.3s}
+.para-tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.2px;padding:4px 10px;border-radius:8px;background:var(--blue-l);color:var(--blue)}
+.para-tag.o{background:#efe9ff;color:#6d3fd8} .para-tag.b1{background:#e6f7ef;color:#11845a} .para-tag.b2{background:var(--orange-l);color:#a85412} .para-tag.c{background:#fde9f0;color:#c0336b}
+.ko{font-size:19px;line-height:1.65;font-weight:600;margin:12px 0 4px}
+.hints{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
+.hints span{background:var(--orange-l);border:1px dashed #ffc293;color:#7a3f0c;padding:6px 10px;border-radius:10px;font-size:14px;font-weight:600}
+.hints .lab{background:none;border:none;padding:6px 0;color:#a85412;font-weight:800}
+textarea.line{width:100%;border:2px solid var(--line);border-radius:14px;padding:14px 16px;font-size:17px;line-height:1.6;resize:none;outline:none;min-height:62px;overflow:hidden}
+textarea.line:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-l)}
+textarea.line.bad{border-color:var(--red);animation:shake .3s} textarea.line.good{border-color:var(--green);background:var(--green-l)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.diff{line-height:2;font-size:16px} .diff .ok{color:#0c7a4c;background:var(--green-l);border-radius:5px;padding:1px 3px}
+.diff .bad{color:var(--red);background:var(--red-l);border-radius:5px;padding:1px 3px;text-decoration:underline wavy}
+.diff .gap{display:inline-block;min-width:26px;border-bottom:2.5px solid var(--orange-d);margin:0 3px;color:transparent;font-size:12px;vertical-align:baseline}
+.answer{background:#f8fafc;border:1px solid var(--line);border-left:4px solid var(--orange-d);border-radius:10px;padding:12px 14px;font-size:16px;line-height:1.65;margin-top:10px}
+.done-list{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.done-list .d{font-size:14.5px;line-height:1.55;padding:8px 12px;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.done-list .d small{display:block;color:var(--mute);font-size:12.5px}
+.collapse{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:14px}
+.collapse>summary{padding:12px 16px;font-weight:700;cursor:pointer;list-style:none;font-size:14.5px}
+.collapse>summary::-webkit-details-marker{display:none}
+.collapse>summary:after{content:"▾";float:right;color:var(--mute)} .collapse[open]>summary:after{content:"▴"}
+.collapse .in{padding:0 16px 16px}
+.sample p{font-size:15.5px;line-height:1.8;margin:0 0 12px}
+.sample .kor{color:var(--sub);font-size:14px;line-height:1.7;margin:-6px 0 14px;padding-left:10px;border-left:3px solid var(--line)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px} @media (max-width:760px){.cmp{grid-template-columns:1fr}}
+.cmp>div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.score-ring{font-size:42px;font-weight:900;color:var(--blue)}
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:18px}
+.modal{background:#fff;border-radius:18px;max-width:560px;width:100%;max-height:86vh;overflow:auto;padding:22px}
+.modal h3{font-size:18px}
+.inp{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;outline:none}
+.inp:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-l)}
+.chk{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer;font-size:14.5px}
+.chk input{margin-top:3px;accent-color:var(--blue);width:17px;height:17px}
+.qlist button{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;font-size:14px;line-height:1.5}
+.qlist button:hover{border-color:var(--blue)} .qlist button.cur{border-color:var(--blue);background:var(--blue-l)}
+.spin{width:44px;height:44px;border:4px solid var(--blue-l);border-top-color:var(--blue);border-radius:50%;animation:sp 1s linear infinite;margin:10px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.foot{text-align:center;margin-top:40px;color:var(--mute);font-size:12.5px} .foot img{height:26px;opacity:.8;display:block;margin:0 auto 6px}
+.howto{counter-reset:h} .howto div{position:relative;padding-left:44px;margin-bottom:14px;line-height:1.6;font-size:14.5px;color:var(--sub)}
+.howto div b{color:var(--ink);display:block;font-size:15px}
+.howto div:before{counter-increment:h;content:counter(h);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--blue-l);color:var(--blue);font-weight:800;display:grid;place-items:center}
+/* PDF 시트 */
+#pdfStage{position:absolute;left:0;top:0;width:794px;background:#fff;z-index:-5;visibility:visible}
+.sheet{width:794px;padding:36px 44px;background:#fff;color:#0f172a;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.sheet .hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #0c70f2;padding-bottom:10px;margin-bottom:16px}
+.sheet .hd .l{font-weight:900;font-size:20px} .sheet .hd .l b{color:#0c70f2} .sheet .hd .l span{color:#f28b3c}
+.sheet .hd .r{font-size:12px;color:#475569;text-align:right;line-height:1.5}
+.sheet h4{font-size:15px;margin:20px 0 8px;color:#0b3e86;border-left:4px solid #ffae6a;padding-left:8px}
+.sheet .qb{border:1.5px solid #cbd5e1;border-radius:10px;padding:14px 16px}
+.sheet .qb .g{font-size:12px;color:#64748b;font-style:italic;margin-bottom:6px}
+.sheet .qb .p{font-size:14.5px;font-weight:600;line-height:1.6;margin:0 0 6px}
+.sheet .qb .i{font-size:13px;color:#475569;line-height:1.55;margin:0 0 10px}
+.sheet .en{margin-bottom:9px} .sheet .en p{font-size:13.5px;line-height:1.75;margin:0}
+.sheet .mine{font-size:13.5px;line-height:1.75;white-space:pre-wrap;border:1px dashed #cbd5e1;border-radius:8px;padding:12px 14px}
+.sheet .nrow{display:grid;grid-template-columns:26px 38% 1fr;border:1px solid #e2e8f0;border-top:none;font-size:12px;line-height:1.55}
+.sheet .nrow>div{padding:7px 8px} .sheet .nrow>div+div{border-left:1px solid #e2e8f0}
+.sheet .nrow .n{text-align:center;color:#94a3b8;font-weight:700} .sheet .nrow .hint{display:block;color:#a85412;font-size:11px;margin-top:3px}
+.sheet .nph{background:#eef4fe;font-weight:800;color:#0b3e86;font-size:11.5px;padding:7px 8px;border:1px solid #e2e8f0}
+.sheet table.note{width:100%;border-collapse:collapse;font-size:12px}
+.sheet table.note td{border:1px solid #e2e8f0;padding:7px 8px;vertical-align:top;line-height:1.55}
+.sheet table.note td.n{width:22px;text-align:center;color:#94a3b8;font-weight:700}
+.sheet table.note td.ko{width:38%} .sheet table.note .hint{display:block;color:#a85412;font-size:11px;margin-top:3px}
+.sheet table.note tr.ph td{background:#eef4fe;font-weight:800;color:#0b3e86;font-size:11.5px}
+.sheet .ft{margin-top:18px;font-size:10.5px;color:#94a3b8;text-align:center}
+.sheet .ch{border-color:#e2e8f0} .sheet .ch-group{gap:10px}
+.pb{page-break-before:always}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="logo" onclick="go('home')"><b>Wonder</b><span>Speak</span><em>IELTS Writing</em></div>
+  <div class="right" id="topRight"></div>
+</div></header>
+<main id="app"></main>
+<div id="pdfStage"></div>
+
+<script>
+/* ════════ 설정 ════════
+ * SCRIPT_URL: Apps Script 웹 앱 주소 (비워 두면 제출·AI 채점 없이 연습 기능만 동작)
+ * ASK_CODE: 수강생 코드를 받을지 여부
+ */
+const CONFIG = {
+  SCRIPT_URL: "",
+  ASK_CODE: false,
+  ACADEMY: "WonderSpeak"
+};
+
+/* ════════ 기본 데이터 ════════ */
+const BANK = window.BANK;
+const T1TYPES = {
+  line: { ko: "선 그래프", en: "Line Graph", ic: "📈" }, bar: { ko: "막대 그래프", en: "Bar Chart", ic: "📊" },
+  pie: { ko: "원 그래프", en: "Pie Chart", ic: "🥧" }, table: { ko: "표", en: "Table", ic: "🧮" },
+  process: { ko: "과정도", en: "Process Diagram", ic: "🔁" }, map: { ko: "지도", en: "Map", ic: "🗺️" },
+  mixed: { ko: "복합 차트", en: "Mixed Charts", ic: "🧩" }
+};
+const T2TOPICS = {
+  education: { ko: "교육", en: "Education", ic: "🎓" }, technology: { ko: "기술·AI", en: "Technology", ic: "🤖" },
+  environment: { ko: "환경", en: "Environment", ic: "🌱" }, health: { ko: "건강·의료", en: "Health", ic: "🩺" },
+  work: { ko: "일·직업", en: "Work", ic: "💼" }, government: { ko: "정부·공공", en: "Government", ic: "🏛️" },
+  crime: { ko: "범죄·법", en: "Crime & Law", ic: "⚖️" }, society: { ko: "가족·사회", en: "Family & Society", ic: "👨‍👩‍👧" },
+  culture: { ko: "문화·세계화", en: "Culture & Globalisation", ic: "🌏" }, media: { ko: "미디어·광고", en: "Media & Advertising", ic: "📺" },
+  transport: { ko: "교통·도시", en: "Transport & Cities", ic: "🚇" }, sport: { ko: "스포츠·여가", en: "Sport & Leisure", ic: "⚽" }
+};
+const QTYPES = { opinion: "동의/반대형", discussion: "양쪽 견해형", advdis: "장단점형", outweigh: "장점 vs 단점형", problem: "원인·해결형", twopart: "두 질문형", positive: "긍정/부정형" };
+const PARA = { i: "Introduction", o: "Overview", b1: "Body 1", b2: "Body 2", c: "Conclusion" };
+const PARA_KO = { i: "서론", o: "개요", b1: "본론 1", b2: "본론 2", c: "결론" };
+const INST = {
+  1: "Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
+  2: "Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words."
+};
+const GUIDE = { 1: "You should spend about 20 minutes on this task.", 2: "You should spend about 40 minutes on this task." };
+const MINW = { 1: 150, 2: 250 }, MINS = { 1: 20, 2: 40 };
+
+const taskOf = q => q.id.startsWith("t1") ? 1 : 2;
+const catOf = q => q.type || q.topic;
+const catInfo = q => taskOf(q) === 1 ? T1TYPES[q.type] : (T2TOPICS[q.topic] || { ko: q.topic, en: q.topic, ic: "📝" });
+const listOf = t => t === 1 ? BANK.task1 : BANK.task2;
+const catsOf = t => { const m = t === 1 ? T1TYPES : T2TOPICS; return Object.keys(m).filter(k => listOf(t).some(q => catOf(q) === k)); };
+const esc = Charts.esc;
+const $ = s => document.querySelector(s);
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const wordCount = t => (t.trim().match(/\S+/g) || []).length;
+function toast(msg, ms = 2400) { const d = document.createElement("div"); d.className = "toast"; d.textContent = msg; document.body.appendChild(d); setTimeout(() => d.remove(), ms); }
+function paras(q) { const out = []; q.s.forEach((r, i) => { let p = out.find(x => x.p === r[0]); if (!p) { p = { p: r[0], rows: [] }; out.push(p); } p.rows.push({ en: r[1], ko: r[2], hints: r[3] ? r[3].split("|") : [], i }); }); return out; }
+
+/* ════════ 랜덤 출제 ════════ */
+function pickRandom(list) {
+  if (!list.length) return null;
+  const seen = LS.get("iw_seen", []);
+  const fresh = list.filter(q => !seen.includes(q.id));
+  const pool = fresh.length ? fresh : list;
+  const q = pool[Math.floor(Math.random() * pool.length)];
+  LS.set("iw_seen", [q.id, ...seen.filter(x => x !== q.id)].slice(0, Math.max(3, Math.floor((BANK.task1.length + BANK.task2.length) * 0.6))));
+  return q;
+}
+
+/* ════════ 화면 전환 ════════ */
+let TIMER = null, CUR = null;
+function clearTimers() { if (TIMER) { clearInterval(TIMER); TIMER = null; } $("#topRight").innerHTML = ""; }
+function go(view, ...args) { clearTimers(); window.scrollTo(0, 0); VIEWS[view](...args); }
+const app = () => $("#app");
+const foot = () => `<div class="foot"><img src="logo.png" alt="" onerror="this.remove()">WonderSpeak 원더스피크 · IELTS Writing 연습실</div>`;
+
+const VIEWS = {
+  /* 홈 */
+  home() {
+    const total = BANK.task1.length + BANK.task2.length;
+    const upd = [...BANK.task1, ...BANK.task2].map(q => q.added || "").sort().pop();
+    app().innerHTML = `
+    <div class="card hero">
+      <h1>IELTS Writing 연습실</h1>
+      <p>최신 출제 경향에 맞춘 Task 1 · Task 2 문제로 실전처럼 쓰고, 밴드 8 샘플 답안을 한 문장씩 따라 쓰며 익혀요.</p>
+      <span class="stat">📚 문제 ${total}개 · 마지막 업데이트 ${esc(upd)}</span>
+    </div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="card task-card" onclick="go('category',1)">
+        <span class="tag">TASK 1 · 20분 · 150단어+</span>
+        <h2>Task 1 <span class="muted" style="font-size:16px;font-weight:600">도표 묘사</span></h2>
+        <div class="muted small">선 그래프 · 막대 · 원 · 표 · 과정도 · 지도 · 복합 차트</div>
+        <ul><li>차트 유형을 골라 연습해요</li><li>Introduction → Overview → Body 1 → Body 2</li></ul>
+      </div>
+      <div class="card task-card t2" onclick="go('category',2)">
+        <span class="tag">TASK 2 · 40분 · 250단어+</span>
+        <h2>Task 2 <span class="muted" style="font-size:16px;font-weight:600">에세이</span></h2>
+        <div class="muted small">교육 · 기술 · 환경 · 건강 · 일 · 정부 · 범죄 · 사회</div>
+        <ul><li>주제를 골라 연습해요</li><li>Introduction → Body 1 → Body 2 → Conclusion</li></ul>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3>이렇게 연습해요</h3>
+      <div class="howto" style="margin-top:12px">
+        <div><b>🔥 실전 모드</b>실제 시험처럼 시간을 재며 쓰고 제출해요. 예상 밴드를 바로 확인하고, 상세 피드백은 선생님이 카톡으로 보내 드려요.</div>
+        <div><b>✍️ 연습 모드</b>밴드 8 샘플 답안을 한국어로 보고 한 문장씩 영어로 써요. 틀리면 다음 문장으로 넘어갈 수 없어요. 문장 → 문단(선택) → 전체 순서로 익혀요.</div>
+        <div><b>📄 PDF 저장</b>모든 문제와 샘플 답안, 문장별 한국어·필수 표현 노트를 PDF로 저장할 수 있어요.</div>
+      </div>
+    </div>${foot()}`;
+  },
+
+  /* 유형·주제 선택 */
+  category(t) {
+    const m = t === 1 ? T1TYPES : T2TOPICS, cats = catsOf(t);
+    app().innerHTML = `
+    <div class="crumb"><a onclick="go('home')">홈</a> › <span>Task ${t}</span></div>
+    <div class="row" style="justify-content:space-between;margin-bottom:14px">
+      <div><h1>Task ${t} · ${t === 1 ? "차트 유형" : "주제"}을 골라 주세요</h1><div class="muted">고르면 그 안에서 문제가 랜덤으로 나와요. 이미 푼 문제는 뒤로 미뤄요.</div></div>
+      <button class="btn ghost sm" onclick="bookPdfModal(${t})">📚 문제집 PDF 만들기</button>
+    </div>
+    <div class="grid4">
+      ${cats.map(k => { const n = listOf(t).filter(q => catOf(q) === k).length; return `<button class="cat" onclick="openCat(${t},'${k}')"><span class="n">${n}문제</span><div class="ic">${m[k].ic}</div><b>${m[k].ko}</b><small>${m[k].en}</small></button>`; }).join("")}
+      <button class="cat rand" onclick="openCat(${t},'*')"><div class="ic">🎲</div><b>랜덤 출제</b><small>모든 ${t === 1 ? "유형" : "주제"}에서 무작위</small></button>
+    </div>${foot()}`;
+  },
+
+  /* 문제 화면 */
+  question(q) {
+    CUR = q; const t = taskOf(q), ci = catInfo(q);
+    app().innerHTML = `
+    <div class="crumb"><a onclick="go('home')">홈</a> › <a onclick="go('category',${t})">Task ${t}</a> › <span>${ci.ko}</span></div>
+    <div class="card qbox">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px">
+        <div class="row"><span class="pill">${ci.ic} ${ci.ko} · ${ci.en}</span>${q.qtype ? `<span class="pill o">${QTYPES[q.qtype] || q.qtype}</span>` : ""}<span class="pill g">${q.id}</span></div>
+        <div class="row">
+          <button class="btn ghost sm" onclick="rerollQ()">🎲 다른 문제</button>
+          <button class="btn ghost sm" onclick="listModal()">📋 문제 목록</button>
+          <button class="btn ghost sm" onclick="pdfModal(CUR)">📄 PDF 저장</button>
+        </div>
+      </div>
+      ${qHTML(q)}
+    </div>
+    <div class="modes">
+      <button class="mode" onclick="go('real',CUR)"><span class="pill">🔥 실전 모드</span><div class="t">시간 재고 바로 쓰기</div><p>${MINS[t]}분 타이머 · ${MINW[t]}단어 이상 · 제출하면 예상 밴드가 나오고 선생님이 상세 피드백을 보내 드려요.</p></button>
+      <button class="mode p" onclick="go('practice',CUR)"><span class="pill o">✍️ 연습 모드</span><div class="t">밴드 8 답안 따라 쓰기</div><p>한국어 문장을 보고 영어로 한 줄씩 써요. 힌트로 필수 표현을 볼 수 있어요. 문장 → 문단(선택) → 전체 쓰기.</p></button>
+    </div>${foot()}`;
+  },
+
+  /* 실전 모드 */
+  real(q) {
+    CUR = q; const t = taskOf(q), key = "iw_draft_" + q.id, draft = LS.get(key, "");
+    app().innerHTML = `
+    <div class="crumb"><a onclick="go('question',CUR)">← 문제로 돌아가기</a> <span>· 🔥 실전 모드</span></div>
+    <div class="split">
+      <div class="card qbox sticky">${qHTML(q)}</div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between;margin-bottom:10px">
+          <h3 style="margin:0">내 답안</h3><span class="wc" id="wc">0 words</span>
+        </div>
+        <textarea class="essay" id="essay" spellcheck="false" autocorrect="off" autocapitalize="sentences" placeholder="Start writing here…">${esc(draft)}</textarea>
+        <div class="notice blue small" style="margin-top:10px">실제 시험처럼 맞춤법 검사는 꺼져 있어요. 쓰는 내용은 이 기기에 자동 저장돼요.</div>
+        <div class="row" style="margin-top:14px;justify-content:flex-end">
+          <button class="btn big" id="submitBtn" onclick="submitReal()">제출하기</button>
+        </div>
+      </div>
+    </div>`;
+    const ta = $("#essay"), upd = () => { const w = wordCount(ta.value); $("#wc").innerHTML = `<b>${w}</b> / ${MINW[t]} words`; $("#wc").className = "wc" + (w >= MINW[t] ? " ok" : ""); LS.set(key, ta.value); };
+    ta.addEventListener("input", upd); upd(); ta.focus();
+    // 타이머
+    const start = Date.now(), total = MINS[t] * 60;
+    $("#topRight").innerHTML = `<span class="timer" id="tm"></span>`;
+    REAL = { q, start };
+    const tick = () => {
+      const el = (Date.now() - start) / 1000, left = Math.round(total - el), tm = $("#tm"); if (!tm) return;
+      const a = Math.abs(left), mm = String(Math.floor(a / 60)).padStart(2, "0"), ss = String(a % 60).padStart(2, "0");
+      tm.textContent = (left < 0 ? "+" : "⏱ ") + mm + ":" + ss + (left < 0 ? " 초과" : "");
+      tm.className = "timer" + (left < 0 ? " over" : left < 300 ? " warn" : "");
+      if (left === 0) toast("⏰ 시간이 끝났어요. 실제 시험이라면 여기서 멈춰야 해요!", 4000);
+    };
+    tick(); TIMER = setInterval(tick, 1000);
+  },
+
+  /* 실전 결과 */
+  result(q, answer, res) {
+    CUR = q; const t = taskOf(q); LAST_ANSWER = { qid: q.id, text: answer };
+    let head;
+    if (res && res.band != null) head = `<div class="muted small" style="font-weight:700">AI 예상 밴드</div><div class="band">${Number(res.band).toFixed(1)}</div><p class="muted" style="margin:10px 0 0;line-height:1.6">영역별 점수와 문장 교정이 담긴 <b>상세 성적표는 선생님이 확인한 뒤 카톡으로 보내 드려요.</b></p>`;
+    else if (res && res.ok) head = `<div style="font-size:40px">📨</div><h2>선생님께 답안이 전달됐어요</h2><p class="muted" style="margin:8px 0 0;line-height:1.6">예상 밴드와 상세 피드백은 선생님이 확인한 뒤 카톡으로 보내 드려요.</p>`;
+    else head = `<div style="font-size:40px">📝</div><h2>답안 작성 완료!</h2><p class="muted" style="margin:8px 0 0;line-height:1.6">${res && res.error ? "제출 중 문제가 생겼어요: " + esc(res.error) + "<br>답안은 이 기기에 저장돼 있으니 잠시 후 다시 제출해 보세요." : "아직 선생님 제출 서버가 연결되지 않아 채점은 생략됐어요."}</p>${res && res.error ? `<button class="btn sm" style="margin-top:12px" onclick="retrySubmit()">다시 제출하기</button>` : ""}`;
+    app().innerHTML = `
+    <div class="crumb"><a onclick="go('home')">홈</a> › <a onclick="go('category',${t})">Task ${t}</a> › <span>실전 결과</span></div>
+    <div class="card" style="text-align:center;padding:30px 22px">${head}
+      <div class="muted small" style="margin-top:14px">${wordCount(answer)} words · ${res && res.minutes ? res.minutes + "분 사용" : ""}</div>
+    </div>
+    <div class="row" style="margin:16px 0;justify-content:center">
+      <button class="btn orange" onclick="pdfModal(CUR,true)">📄 내 답안 + 샘플 답안 PDF</button>
+      <button class="btn" onclick="go('practice',CUR)">✍️ 이 문제로 연습 모드</button>
+      <button class="btn ghost" onclick="openCat(${t},'${catOf(q)}')">🎲 같은 유형 다른 문제</button>
+    </div>
+    <details class="collapse"><summary>📝 내가 쓴 답안</summary><div class="in"><div style="white-space:pre-wrap;line-height:1.75">${esc(answer)}</div></div></details>
+    <details class="collapse"><summary>⭐ 밴드 8 샘플 답안 보기</summary><div class="in">${sampleHTML(q, true)}</div></details>
+    <details class="collapse"><summary>📊 문제 다시 보기</summary><div class="in">${qHTML(q)}</div></details>${foot()}`;
+  },
+
+  /* 연습 모드 */
+  practice(q) {
+    CUR = q; P = { q, ps: paras(q), idx: 0, wrong: 0, revealed: false, stage: 1, pIdx: 0, pChecked: false };
+    renderPractice();
+  }
+};
+let REAL = null, LAST_ANSWER = null, P = null, PENDING = null;
+
+function openCat(t, k) {
+  const list = k === "*" ? listOf(t) : listOf(t).filter(q => catOf(q) === k);
+  const q = pickRandom(list); if (q) go("question", q);
+}
+function rerollQ() {
+  const t = taskOf(CUR), list = listOf(t).filter(q => catOf(q) === catOf(CUR) && q.id !== CUR.id);
+  if (!list.length) return toast("이 유형은 아직 문제가 하나뿐이에요. 곧 업데이트돼요!");
+  go("question", pickRandom(list));
+}
+function listModal() {
+  const t = taskOf(CUR), list = listOf(t).filter(q => catOf(q) === catOf(CUR));
+  modal(`<h3>${catInfo(CUR).ko} 문제 목록</h3><div class="qlist" style="margin-top:12px">${list.map(q => `<button class="${q.id === CUR.id ? "cur" : ""}" onclick="closeModal();go('question',BYID['${q.id}'])"><b class="small" style="color:var(--blue)">${q.id}${q.qtype ? " · " + (QTYPES[q.qtype] || "") : ""}</b><br>${esc(q.prompt)}</button>`).join("")}</div><div class="row" style="justify-content:flex-end"><button class="btn ghost sm" onclick="closeModal()">닫기</button></div>`);
+}
+const BYID = {}; [...BANK.task1, ...BANK.task2].forEach(q => BYID[q.id] = q);
+
+/* 문제 표시 */
+function qHTML(q) {
+  const t = taskOf(q);
+  return `<div class="guide">${GUIDE[t]}</div><p class="prompt">${esc(q.prompt)}</p><p class="inst">${INST[t]}</p>${q.charts ? Charts.render(q.charts) : ""}`;
+}
+function sampleHTML(q, withKo) {
+  return `<div class="sample">${paras(q).map(p => `<div><span class="para-tag ${p.p}">${PARA[p.p]}</span><p style="margin-top:8px">${esc(p.rows.map(r => r.en).join(" "))}</p>${withKo ? `<div class="kor">${esc(p.rows.map(r => r.ko).join(" "))}</div>` : ""}</div>`).join("")}</div>`;
+}
+
+/* ════════ 모달 ════════ */
+function modal(html) { closeModal(); const d = document.createElement("div"); d.className = "modal-bg"; d.id = "mbg"; d.innerHTML = `<div class="modal">${html}</div>`; d.addEventListener("click", e => { if (e.target === d) closeModal(); }); document.body.appendChild(d); }
+function closeModal() { const d = $("#mbg"); if (d) d.remove(); }
+
+/* ════════ 실전 제출 ════════ */
+function submitReal() {
+  const q = CUR, t = taskOf(q), text = $("#essay").value.trim(), w = wordCount(text);
+  if (w < 20) return toast("답안을 조금 더 써 주세요.");
+  const go2 = () => {
+    if (!CONFIG.SCRIPT_URL) { clearTimers(); go("result", q, text, { minutes: Math.max(1, Math.round((Date.now() - REAL.start) / 60000)) }); return; }
+    nameModal(text);
+  };
+  if (w < MINW[t]) {
+    modal(`<h3>아직 ${MINW[t]}단어가 안 됐어요</h3><p class="muted" style="line-height:1.6">지금 <b>${w}단어</b>예요. 실제 시험에서는 최소 단어 수보다 적으면 감점돼요. 그래도 제출할까요?</p><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn ghost" onclick="closeModal()">계속 쓰기</button><button class="btn" id="goSub">그래도 제출</button></div>`);
+    $("#goSub").onclick = () => { closeModal(); go2(); };
+  } else go2();
+}
+function nameModal(text) {
+  const nm = LS.get("iw_name", ""), cd = LS.get("iw_code", "");
+  modal(`<h3>선생님께 제출하기</h3><p class="muted small" style="line-height:1.6">이름을 적어 주시면 선생님이 확인 후 카톡으로 상세 피드백을 보내 드려요.</p>
+    <label class="small" style="font-weight:700">이름</label><input class="inp" id="nmIn" value="${esc(nm)}" placeholder="홍길동" style="margin:6px 0 12px">
+    ${CONFIG.ASK_CODE ? `<label class="small" style="font-weight:700">수강생 코드</label><input class="inp" id="cdIn" value="${esc(cd)}" placeholder="선생님께 받은 코드" style="margin:6px 0 12px">` : ""}
+    <div class="row" style="justify-content:flex-end"><button class="btn ghost" onclick="closeModal()">취소</button><button class="btn" id="sendBtn">제출</button></div>`);
+  $("#nmIn").focus();
+  $("#sendBtn").onclick = () => {
+    const name = $("#nmIn").value.trim(), code = CONFIG.ASK_CODE ? $("#cdIn").value.trim() : "";
+    if (!name) return toast("이름을 적어 주세요.");
+    if (CONFIG.ASK_CODE && !code) return toast("수강생 코드를 적어 주세요.");
+    LS.set("iw_name", name); if (code) LS.set("iw_code", code);
+    closeModal(); doSubmit(text, name, code);
+  };
+}
+async function doSubmit(text, name, code) {
+  const q = CUR, t = taskOf(q), minutes = Math.max(1, Math.round((Date.now() - REAL.start) / 60000));
+  PENDING = { text, name, code, minutes };
+  clearTimers();
+  app().innerHTML = `<div class="card" style="text-align:center;padding:50px 20px;max-width:520px;margin:30px auto"><div class="spin"></div><h2 style="margin-top:14px">채점 중이에요</h2><p class="muted" style="line-height:1.6">AI가 IELTS 채점 기준으로 읽고 있어요.<br>30초~1분 정도 걸려요. 창을 닫지 말아 주세요.</p></div>`;
+  try {
+    const r = await fetch(CONFIG.SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({
+      action: "submit", name, code, task: t, qid: q.id, cat: catInfo(q).en, prompt: q.prompt, visual: q.charts ? Charts.describe(q.charts) : "",
+      answer: text, words: wordCount(text), minutes }) });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || "제출 실패");
+    LS.set("iw_draft_" + q.id, "");
+    go("result", q, text, { ok: true, band: j.band, minutes });
+  } catch (e) {
+    go("result", q, text, { error: e.message, minutes });
+  }
+}
+function retrySubmit() { if (PENDING) { REAL = { q: CUR, start: Date.now() - PENDING.minutes * 60000 }; doSubmit(PENDING.text, PENDING.name, PENDING.code); } }
+
+/* ════════ 문장 비교 ════════ */
+const SPELL = [[/isation/g, "ization"], [/is(e|es|ed|ing)$/, "iz$1"], [/ys(e|es|ed|ing)$/, "yz$1"], [/^(\w{2,})our(s|ed|ing|able)?$/, "$1or$2"], [/tre$/, "ter"], [/tres$/, "ters"], [/programme(s)?$/, "program$1"], [/lled$/, "led"], [/lling$/, "ling"], [/ence$/, "ense"]];
+function canon(tok) {
+  if (/^\d/.test(tok)) return tok;
+  let t = tok; if (t.length > 5 || /tre$/.test(t)) for (const [a, b] of SPELL) t = t.replace(a, b);
+  return t;
+}
+function normWord(w) {
+  let s = w.toLowerCase().replace(/[’‘`´]/g, "'").replace(/[“”"]/g, "")
+    .replace(/(\d),(?=\d{3}\b)/g, "$1").replace(/[–—−]/g, "-").replace(/[£$€₩]/g, "")
+    .replace(/%/g, " percent ").replace(/-/g, " ").replace(/\.(?!\d)|(?<!\d)\./g, " ")
+    .replace(/[^a-z0-9'.\s]/g, " ");
+  return s.split(/\s+/).map(x => x.replace(/^'+|'+$/g, "")).filter(Boolean).map(canon);
+}
+function tokenize(text) {
+  const words = text.trim().split(/\s+/).filter(Boolean), toks = [];
+  words.forEach((w, wi) => normWord(w).forEach(n => toks.push({ n, wi })));
+  for (let i = 0; i < toks.length - 1; i++) if (toks[i].n === "per" && toks[i + 1].n === "cent") { toks[i].n = "percent"; toks.splice(i + 1, 1); }
+  return { words, toks };
+}
+function compare(user, answer) {
+  const U = tokenize(user), A = tokenize(answer), u = U.toks.map(t => t.n), a = A.toks.map(t => t.n);
+  const n = u.length, m = a.length, dp = Array.from({ length: n + 1 }, () => new Int16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = u[i] === a[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  const ops = []; let i = 0, j = 0;
+  while (i < n && j < m) { if (u[i] === a[j]) { ops.push(["m", i]); i++; j++; } else if (dp[i + 1][j] >= dp[i][j + 1]) { ops.push(["d", i]); i++; } else { ops.push(["i"]); j++; } }
+  while (i < n) ops.push(["d", i++]); while (j < m) { ops.push(["i"]); j++; }
+  const bad = new Set(), gaps = {}; let pend = 0;
+  ops.forEach(o => { if (o[0] === "i") { pend++; return; } const wi = U.toks[o[1]].wi; if (pend) { gaps[wi] = (gaps[wi] || 0) + pend; pend = 0; } if (o[0] === "d") bad.add(wi); });
+  let html = "";
+  U.words.forEach((w, wi) => { if (gaps[wi]) html += `<span class="gap">_</span>`; html += `<span class="${bad.has(wi) ? "bad" : "ok"}">${esc(w)}</span> `; });
+  if (pend) html += `<span class="gap">_</span>`;
+  const match = dp[0][0], extra = n - match, missing = m - match;
+  return { exact: n === m && match === m, match, extra, missing, total: m, html, score: m ? Math.round(200 * match / (n + m)) : 0 };
+}
+
+/* ════════ 연습 모드 ════════ */
+function hintOn() { return LS.get("iw_hint", true); }
+function hintSwitch() { return `<label class="switch"><input type="checkbox" id="hintSw" ${hintOn() ? "checked" : ""} onchange="LS.set('iw_hint',this.checked);renderPractice(true)"><i></i>💡 힌트 사용</label>`; }
+function hintChips(list) { return hintOn() && list.length ? `<div class="hints"><span class="lab">필수 표현</span>${list.map(h => `<span>${esc(h)}</span>`).join("")}</div>` : ""; }
+function stepsBar() {
+  const s = P.stage, cls = n => s === n ? "on" : s > n ? "done" : "";
+  return `<div class="steps"><span class="${cls(1)}">① 문장 연습</span><span class="${cls(2)}">② 문단 연습 <small>(선택)</small></span><span class="${cls(3)}">③ 전체 쓰기</span></div>`;
+}
+function qPeek() { return `<details class="collapse"><summary>📊 문제 보기</summary><div class="in">${qHTML(P.q)}</div></details>`; }
+function flatRows() { return P.ps.flatMap(p => p.rows.map(r => ({ ...r, p: p.p }))); }
+
+function renderPractice(keepInput) {
+  const prev = keepInput && $("#lineIn") ? $("#lineIn").value : "";
+  const prevP = keepInput && $("#paraIn") ? $("#paraIn").value : "";
+  const prevF = keepInput && $("#fullIn") ? $("#fullIn").value : "";
+  $("#topRight").innerHTML = hintSwitch();
+  const head = `<div class="crumb"><a onclick="go('question',CUR)">← 문제로 돌아가기</a> <span>· ✍️ 연습 모드 · ${catInfo(P.q).ko}</span></div><div class="row" style="justify-content:space-between;margin-bottom:14px">${stepsBar()}<button class="btn ghost sm" onclick="pdfModal(CUR)">📄 PDF 저장</button></div>`;
+  if (P.stage === 1) renderStage1(head, prev);
+  else if (P.stage === 1.5) renderChoice(head);
+  else if (P.stage === 2) renderStage2(head, prevP);
+  else if (P.stage === 3) renderStage3(head, prevF);
+  else if (P.stage === 4) renderStage4(head);
+}
+
+function renderStage1(head, prev) {
+  const rows = flatRows(), r = rows[P.idx], tot = rows.length;
+  const done = rows.slice(0, P.idx);
+  app().innerHTML = head + qPeek() + `
+    ${done.length ? `<div class="done-list">${done.map(d => `<div class="d"><small>${PARA[d.p]} · ${esc(d.ko)}</small>${esc(d.en)}</div>`).join("")}</div>` : ""}
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><span class="para-tag ${r.p}">${PARA[r.p]} · ${PARA_KO[r.p]}</span><span class="small muted" style="font-weight:700">문장 ${P.idx + 1} / ${tot}</span></div>
+      <div class="prog"><i style="width:${P.idx / tot * 100}%"></i></div>
+      <div class="ko">${esc(r.ko)}</div>
+      ${hintChips(r.hints)}
+      <div style="margin-top:14px"><textarea class="line" id="lineIn" rows="1" spellcheck="false" autocorrect="off" placeholder="영어로 써 보세요 · Enter로 확인">${esc(prev)}</textarea></div>
+      <div id="fb"></div>
+      <div class="row" style="margin-top:12px;justify-content:space-between">
+        <span class="small muted">대소문자·마침표는 신경 쓰지 않아도 돼요. 영국식·미국식 철자 모두 인정돼요.</span>
+        <div class="row">${P.wrong ? `<button class="btn ghost sm" onclick="revealLine()">👀 정답 보기</button>` : ""}<button class="btn" onclick="checkLine()">확인</button></div>
+      </div>
+    </div>`;
+  const ta = $("#lineIn"); autosize(ta);
+  ta.addEventListener("input", () => autosize(ta));
+  ta.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); checkLine(); } });
+  ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+  if (P.revealed) $("#fb").innerHTML = `<div class="answer"><b class="small" style="color:#a85412">정답</b><br>${esc(r.en)}</div><div class="small muted" style="margin-top:6px">정답을 보고 직접 다시 입력해야 다음 문장으로 넘어가요.</div>`;
+  if (P.idx > 0) setTimeout(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }), 30);
+}
+function autosize(ta) { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; }
+function checkLine() {
+  const rows = flatRows(), r = rows[P.idx], ta = $("#lineIn"), v = ta.value.trim();
+  if (!v) return toast("영어 문장을 입력해 주세요.");
+  const c = compare(v, r.en);
+  if (c.exact) {
+    ta.classList.remove("bad"); ta.classList.add("good");
+    $("#fb").innerHTML = `<div class="notice green" style="margin-top:10px">✓ 정확해요! ${P.wrong ? "" : "한 번에 맞혔어요 👏"}</div>`;
+    setTimeout(() => { P.idx++; P.wrong = 0; P.revealed = false; if (P.idx >= rows.length) { P.stage = 1.5; } renderPractice(); }, 650);
+  } else {
+    P.wrong++; ta.classList.remove("good"); ta.classList.remove("bad"); void ta.offsetWidth; ta.classList.add("bad");
+    const parts = []; if (c.extra) parts.push(`다르거나 필요 없는 단어 <b>${c.extra}개</b>`); if (c.missing) parts.push(`빠진 단어 <b>${c.missing}개</b>`);
+    $("#fb").innerHTML = `<div class="notice red" style="margin-top:10px"><b>아직 달라요.</b> ${parts.join(" · ")} — 빨간 단어를 고치고, 밑줄 자리에 빠진 단어를 넣어 보세요.</div><div class="diff" style="margin-top:8px">${c.html}</div>${P.revealed ? `<div class="answer"><b class="small" style="color:#a85412">정답</b><br>${esc(r.en)}</div>` : ""}`;
+    const btnRow = document.querySelector(".card .row:last-child .row");
+    if (btnRow && !btnRow.querySelector(".reveal")) { const b = document.createElement("button"); b.className = "btn ghost sm reveal"; b.textContent = "👀 정답 보기"; b.onclick = revealLine; if (!btnRow.textContent.includes("정답 보기")) btnRow.prepend(b); }
+  }
+}
+function revealLine() { P.revealed = true; const r = flatRows()[P.idx]; const fb = $("#fb"); if (!fb.querySelector(".answer")) fb.insertAdjacentHTML("beforeend", `<div class="answer"><b class="small" style="color:#a85412">정답</b><br>${esc(r.en)}</div><div class="small muted" style="margin-top:6px">정답을 보고 직접 다시 입력해야 다음 문장으로 넘어가요.</div>`); $("#lineIn").focus(); }
+
+function renderChoice(head) {
+  app().innerHTML = head + `
+  <div class="card" style="text-align:center;padding:36px 22px">
+    <div style="font-size:44px">🎉</div><h2>모든 문장을 완성했어요!</h2>
+    <p class="muted" style="line-height:1.7">이제 문단 단위로 이어서 써 볼까요? 문단 연습은 선택이에요.<br>바로 전체 쓰기로 넘어가도 돼요.</p>
+    <div class="row" style="justify-content:center;margin-top:14px">
+      <button class="btn big" onclick="P.stage=2;P.pIdx=0;P.pChecked=false;renderPractice()">문단 연습 하기</button>
+      <button class="btn ghost big" onclick="P.stage=3;renderPractice()">건너뛰고 전체 쓰기 →</button>
+    </div>
+    <div class="sample" style="text-align:left;margin-top:26px">${sampleHTML(P.q, false)}</div>
+  </div>`;
+}
+
+function renderStage2(head, prev) {
+  const p = P.ps[P.pIdx], tot = P.ps.length;
+  app().innerHTML = head + qPeek() + `
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><span class="para-tag ${p.p}">${PARA[p.p]} · ${PARA_KO[p.p]}</span><span class="small muted" style="font-weight:700">문단 ${P.pIdx + 1} / ${tot}</span></div>
+    <div class="prog"><i style="width:${P.pIdx / tot * 100}%"></i></div>
+    <div class="ko" style="font-size:17px">${esc(p.rows.map(r => r.ko).join(" "))}</div>
+    ${hintChips(p.rows.flatMap(r => r.hints))}
+    <textarea class="essay" id="paraIn" style="min-height:170px;margin-top:14px" spellcheck="false" autocorrect="off" placeholder="이 문단을 영어로 이어서 써 보세요">${esc(prev)}</textarea>
+    <div id="pfb"></div>
+    <div class="row" style="margin-top:12px;justify-content:flex-end">
+      <button class="btn ghost" onclick="P.stage=3;renderPractice()">문단 연습 그만하고 전체 쓰기</button>
+      <button class="btn" onclick="checkPara()">확인</button>
+      <button class="btn green" id="pNext" ${P.pChecked ? "" : "disabled"} onclick="nextPara()">${P.pIdx < tot - 1 ? "다음 문단 →" : "전체 쓰기로 →"}</button>
+    </div>
+  </div>`;
+  $("#paraIn").focus();
+}
+function checkPara() {
+  const p = P.ps[P.pIdx], v = $("#paraIn").value.trim(); if (!v) return toast("문단을 써 주세요.");
+  const ans = p.rows.map(r => r.en).join(" "), c = compare(v, ans);
+  P.pChecked = true; $("#pNext").disabled = false;
+  $("#pfb").innerHTML = `<div class="notice ${c.exact ? "green" : c.score >= 85 ? "blue" : ""}" style="margin-top:12px">${c.exact ? "✓ 완벽해요! 샘플 문단과 똑같이 썼어요." : `일치도 <b>${c.score}%</b> · 다르거나 필요 없는 단어 ${c.extra}개 · 빠진 단어 ${c.missing}개`}</div>
+    <div class="cmp" style="margin-top:10px"><div><b class="small muted">내 문단</b><div class="diff" style="margin-top:6px">${c.html}</div></div><div><b class="small muted">샘플 문단</b><p style="line-height:1.8;margin:6px 0 0">${esc(ans)}</p></div></div>`;
+}
+function nextPara() { if (P.pIdx < P.ps.length - 1) { P.pIdx++; P.pChecked = false; renderPractice(); } else { P.stage = 3; renderPractice(); } }
+
+function renderStage3(head, prev) {
+  const t = taskOf(P.q), key = "iw_full_" + P.q.id;
+  app().innerHTML = head + qPeek() + `
+  <div class="card">
+    <h3>한국어 전체를 보고 영어로 한 번에 써 보세요</h3>
+    <div class="muted small" style="margin-bottom:10px">문단 사이는 빈 줄(Enter 두 번)로 나눠 주세요. 문단별로 비교해 드려요.</div>
+    ${P.ps.map(p => `<div style="margin:12px 0"><span class="para-tag ${p.p}">${PARA[p.p]}</span><div style="line-height:1.75;margin-top:6px;font-size:15.5px">${esc(p.rows.map(r => r.ko).join(" "))}</div>${hintChips(p.rows.flatMap(r => r.hints))}</div>`).join("")}
+    <textarea class="essay" id="fullIn" style="margin-top:10px" spellcheck="false" autocorrect="off" placeholder="Write the whole answer here…">${esc(prev || LS.get(key, ""))}</textarea>
+    <div class="row" style="margin-top:12px;justify-content:space-between"><span class="wc" id="fwc"></span><button class="btn big" onclick="checkFull()">비교하기</button></div>
+  </div>`;
+  const ta = $("#fullIn"), upd = () => { const w = wordCount(ta.value); $("#fwc").innerHTML = `<b>${w}</b> / ${MINW[t]} words`; LS.set(key, ta.value); };
+  ta.addEventListener("input", upd); upd(); ta.focus();
+}
+function checkFull() {
+  const v = $("#fullIn").value.trim(); if (wordCount(v) < 10) return toast("답안을 조금 더 써 주세요.");
+  P.full = v; P.stage = 4; renderPractice();
+}
+function renderStage4(head) {
+  const v = P.full, myParas = v.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean), all = compare(v, P.q.s.map(r => r[1]).join(" "));
+  const byPara = myParas.length === P.ps.length;
+  LAST_ANSWER = { qid: P.q.id, text: v, practice: true };
+  app().innerHTML = head + `
+  <div class="card" style="text-align:center">
+    <div class="muted small" style="font-weight:700">샘플 답안과의 일치도</div>
+    <div class="score-ring">${all.score}%</div>
+    <div class="muted small">${wordCount(v)} words · 다르거나 필요 없는 단어 ${all.extra}개 · 빠진 단어 ${all.missing}개</div>
+    <div class="row" style="justify-content:center;margin-top:16px">
+      <button class="btn orange" onclick="pdfModal(CUR,true)">📄 연습 기록 PDF 저장</button>
+      <button class="btn ghost" onclick="P.stage=3;renderPractice()">다시 쓰기</button>
+      <button class="btn" onclick="go('real',CUR)">🔥 실전 모드로 도전</button>
+    </div>
+  </div>
+  <div style="margin-top:14px">${byPara ? P.ps.map((p, i) => { const ans = p.rows.map(r => r.en).join(" "), c = compare(myParas[i], ans); return `<div class="card" style="margin-bottom:12px"><div class="row" style="justify-content:space-between"><span class="para-tag ${p.p}">${PARA[p.p]}</span><b class="small" style="color:var(--blue)">${c.score}%</b></div><div class="cmp" style="margin-top:10px"><div><b class="small muted">내 답안</b><div class="diff" style="margin-top:6px">${c.html}</div></div><div><b class="small muted">샘플</b><p style="line-height:1.8;margin:6px 0 0">${esc(ans)}</p></div></div></div>`; }).join("")
+    : `<div class="notice" style="margin-bottom:12px">문단 수가 샘플(${P.ps.length}개)과 달라서 전체로 비교했어요. 문단 사이에 빈 줄을 넣으면 문단별로 비교해 드려요.</div><div class="cmp"><div><b class="small muted">내 답안</b><div class="diff" style="margin-top:6px">${all.html}</div></div><div><b class="small muted">샘플</b>${sampleHTML(P.q, false)}</div></div>`}</div>
+  <div class="row" style="justify-content:center;margin-top:10px"><button class="btn ghost" onclick="openCat(${taskOf(P.q)},'${catOf(P.q)}')">🎲 같은 유형 다른 문제</button></div>${foot()}`;
+}
+
+/* ════════ PDF ════════ */
+function pdfModal(q, withMine) {
+  const mine = LAST_ANSWER && LAST_ANSWER.qid === q.id ? LAST_ANSWER : null;
+  modal(`<h3>📄 PDF로 저장</h3><p class="muted small">넣을 내용을 골라 주세요.</p>
+    <label class="chk"><input type="checkbox" id="pQ" checked><span><b>문제</b><br><span class="small muted">문제 지문과 차트</span></span></label>
+    ${mine ? `<label class="chk"><input type="checkbox" id="pM" ${withMine ? "checked" : ""}><span><b>내 답안</b><br><span class="small muted">${mine.practice ? "연습 모드 전체 쓰기" : "실전 모드"}에서 쓴 답안 (${wordCount(mine.text)} words)</span></span></label>` : ""}
+    <label class="chk"><input type="checkbox" id="pS" checked><span><b>밴드 8 샘플 답안</b><br><span class="small muted">문단별 영어 답안</span></span></label>
+    <label class="chk"><input type="checkbox" id="pN" checked><span><b>문장별 한국어 · 필수 표현 노트</b><br><span class="small muted">한 줄씩 한국어 ↔ 영어, 힌트 표현까지</span></span></label>
+    <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn ghost" onclick="closeModal()">취소</button><button class="btn" id="pGo">PDF 만들기</button></div>`);
+  $("#pGo").onclick = () => {
+    const o = { q: $("#pQ").checked, s: $("#pS").checked, n: $("#pN").checked, mine: mine && $("#pM") && $("#pM").checked ? mine : null };
+    if (!o.q && !o.s && !o.n && !o.mine) return toast("하나 이상 골라 주세요.");
+    closeModal(); makePdf([q], o, fileName(q, o));
+  };
+}
+function bookPdfModal(t) {
+  const m = t === 1 ? T1TYPES : T2TOPICS, cats = catsOf(t);
+  modal(`<h3>📚 Task ${t} 문제집 PDF</h3><p class="muted small">고른 ${t === 1 ? "유형" : "주제"}의 모든 문제를 한 파일로 저장해요. 문제마다 새 페이지에서 시작해요.</p>
+    <select class="inp" id="bCat" style="margin:6px 0 12px"><option value="*">전체 (${listOf(t).length}문제)</option>${cats.map(k => `<option value="${k}">${m[k].ko} (${listOf(t).filter(q => catOf(q) === k).length}문제)</option>`).join("")}</select>
+    <label class="chk"><input type="checkbox" id="bS" checked><span><b>밴드 8 샘플 답안 포함</b></span></label>
+    <label class="chk"><input type="checkbox" id="bN" checked><span><b>문장별 한국어 · 필수 표현 노트 포함</b></span></label>
+    <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn ghost" onclick="closeModal()">취소</button><button class="btn" id="bGo">PDF 만들기</button></div>`);
+  $("#bGo").onclick = () => {
+    const k = $("#bCat").value, list = k === "*" ? listOf(t) : listOf(t).filter(q => catOf(q) === k);
+    const o = { q: true, s: $("#bS").checked, n: $("#bN").checked };
+    closeModal(); makePdf(list, o, `WonderSpeak_IELTS_Task${t}_${k === "*" ? "All" : m[k].en.replace(/\W+/g, "")}_${today()}.pdf`);
+  };
+}
+const today = () => new Date().toISOString().slice(0, 10);
+function fileName(q, o) { const ci = catInfo(q); return `WonderSpeak_IELTS_Task${taskOf(q)}_${ci.en.replace(/\W+/g, "")}_${q.id}${o.mine ? "_my-answer" : ""}.pdf`; }
+function sheetHTML(q, o, first) {
+  const t = taskOf(q), ci = catInfo(q), ps = paras(q);
+  let h = `<div class="sheet${first ? "" : " pb"}"><div class="hd"><div class="l"><b>Wonder</b><span>Speak</span> <span style="color:#0f172a;font-weight:700;font-size:15px">IELTS Writing</span></div><div class="r">Task ${t} · ${esc(ci.en)}${q.qtype ? " · " + esc(QTYPES[q.qtype] || "") : ""}<br>${esc(q.id)} · ${today()}</div></div>`;
+  if (o.q) h += `<h4>Question</h4><div class="qb"><div class="g">${GUIDE[t]}</div><p class="p">${esc(q.prompt)}</p><p class="i">${INST[t]}</p>${q.charts ? Charts.render(q.charts) : ""}</div>`;
+  if (o.mine) h += `<h4>My Answer <span style="font-weight:500;color:#64748b;font-size:12px">(${wordCount(o.mine.text)} words)</span></h4><div class="mine">${esc(o.mine.text)}</div>`;
+  if (o.s) h += `<h4>Band 8 Sample Answer <span style="font-weight:500;color:#64748b;font-size:12px">(${wordCount(q.s.map(r => r[1]).join(" "))} words)</span></h4>${ps.map(p => `<div class="en"><p>${esc(p.rows.map(r => r.en).join(" "))}</p></div>`).join("")}`;
+  if (o.n) { let n = 0; h += `<h4>문장별 한국어 · 필수 표현 노트</h4>${ps.map(p => `<div class="nph">${PARA[p.p]} · ${PARA_KO[p.p]}</div>` + p.rows.map(r => `<div class="nrow"><div class="n">${++n}</div><div>${esc(r.ko)}</div><div>${esc(r.en)}${r.hints.length ? `<span class="hint">필수 표현: ${esc(r.hints.join(" / "))}</span>` : ""}</div></div>`).join("")).join("")}`; }
+  h += `<div class="ft">WonderSpeak 원더스피크 · IELTS Writing 연습실</div></div>`;
+  return h;
+}
+async function svgToImg(svg) {
+  const r = svg.getBoundingClientRect(), w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
+  const c = svg.cloneNode(true); c.setAttribute("width", w); c.setAttribute("height", h); c.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(c));
+  const im = new Image(); await new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = url; });
+  const cv = document.createElement("canvas"); cv.width = w * 2; cv.height = h * 2;
+  const x = cv.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(im, 0, 0, cv.width, cv.height);
+  const out = document.createElement("img"); out.src = cv.toDataURL("image/png"); out.style.width = w + "px"; out.style.height = h + "px"; out.style.display = "block"; out.style.margin = "0 auto";
+  await new Promise(ok => { out.onload = ok; setTimeout(ok, 500); });
+  svg.replaceWith(out);
+}
+async function makePdf(list, o, name) {
+  const stage = $("#pdfStage");
+  stage.innerHTML = list.map(q => sheetHTML(q, o, true)).join("");
+  modal(`<div style="text-align:center;padding:10px"><div class="spin"></div><b>PDF를 만들고 있어요…</b><div class="muted small" style="margin-top:6px">${list.length > 1 ? list.length + "문제 · 잠시만 기다려 주세요" : "잠시만 기다려 주세요"}</div></div>`);
+  const y0 = window.scrollY;
+  try {
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    if (!window.html2canvas || !window.jspdf) throw new Error("no pdf lib");
+    window.scrollTo(0, 0);
+    for (const svg of [...stage.querySelectorAll("svg")]) await svgToImg(svg);
+    const pdf = new window.jspdf.jsPDF({ unit: "mm", format: "a4", orientation: "portrait" });
+    const PW = 210, PH = 297, M = 10, CW = PW - 2 * M, MAXH = PH - 2 * M;
+    let y = M, firstPage = true;
+    for (const sheet of [...stage.querySelectorAll(".sheet")]) {
+      if (!firstPage) { pdf.addPage(); y = M; } firstPage = false;
+      const sr = sheet.getBoundingClientRect(), pad = 44, ratio = CW / (sr.width - 2 * pad);
+      const blocks = [...sheet.children];
+      for (let k = 0; k < blocks.length; k++) {
+        const el = blocks[k];
+        const cv = await html2canvas(el, { scale: 2, backgroundColor: "#ffffff", useCORS: true, scrollX: 0, scrollY: 0, windowWidth: 1000, logging: false });
+        const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+        let w = r.width * ratio, h = r.height * ratio;
+        if (h > MAXH) { const f = MAXH / h; w *= f; h = MAXH; }
+        const gapTop = parseFloat(cs.marginTop) * ratio || 0, gapBot = parseFloat(cs.marginBottom) * ratio || 0;
+        let need = gapTop + h;
+        if (el.tagName === "H4" && blocks[k + 1]) need += gapBot + 6 + Math.min(blocks[k + 1].getBoundingClientRect().height * ratio, MAXH / 3);
+        if (el.classList.contains("nph") && blocks[k + 1]) need += blocks[k + 1].getBoundingClientRect().height * ratio;
+        if (el.classList.contains("ft") && y + need > PH - M) continue;
+        if (y + need > PH - M && y > M + 1) { pdf.addPage(); y = M; } else y += gapTop;
+        const x = w < r.width * ratio - 0.5 ? M + (CW - w) / 2 : M + (r.left - sr.left - pad) * ratio;
+        pdf.addImage(cv.toDataURL("image/jpeg", 0.92), "JPEG", x, y, w, h);
+        y += h + gapBot;
+      }
+    }
+    pdf.save(name);
+    closeModal(); toast("PDF를 저장했어요 📄");
+  } catch (e) {
+    console.warn(e); closeModal(); printFallback(stage.innerHTML, name);
+  } finally { stage.innerHTML = ""; window.scrollTo(0, y0); }
+}
+function printFallback(html, name) {
+  const w = window.open("", "_blank"); if (!w) return toast("팝업이 막혀 있어요. 팝업을 허용해 주세요.");
+  const css = [...document.querySelectorAll("style")].map(s => s.textContent).join("\n") + Charts.CSS;
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(name)}</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><style>${css}@page{size:A4;margin:10mm}body{background:#fff}.sheet{width:auto;padding:0}</style></head><body>${html}<script>setTimeout(()=>print(),600)<\/script></body></html>`);
+  w.document.close();
+}
+
+/* 시작 */
+document.head.insertAdjacentHTML("beforeend", `<style>${Charts.CSS}</style>`);
+window.addEventListener("beforeunload", e => { if (REAL && $("#essay") && $("#essay").value.trim()) { e.preventDefault(); e.returnValue = ""; } });
+go("home");
+</script>
+</body>
+</html>
