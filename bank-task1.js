@@ -229,6 +229,42 @@
     ["b2","Social media made up 15% of the total, whereas only 12% of screen time was devoted to homework and other educational activities.","소셜 미디어는 전체의 15%를 차지한 반면, 숙제와 기타 교육 활동에 쓰인 화면 시간은 12%에 불과했다.","made up|whereas|was devoted to"],
     ["b2","The remaining 5% was spent on other activities.","나머지 5%는 기타 활동에 쓰였다.","The remaining"]
   ]
+},
+
+/* ───────── LINE GRAPH (추가) ───────── */
+{
+  id: "t1-line-03", type: "line", added: "2026-12-03",
+  prompt: "The graph below shows the number of passengers (in millions) who used three airports in a country between 2005 and 2025.",
+  charts: [{"kind":"line","title":"Passengers using three airports (millions)","yLabel":"millions of passengers","yMax":40,"x":["2005","2010","2015","2020","2025"],"series":[{"name":"Airport A","data":[22,26,31,14,34]},{"name":"Airport B","data":[8,12,18,9,24]},{"name":"Airport C","data":[15,14,12,5,8]}]}],
+  s: [
+    ["i","The line graph shows how many passengers, in millions, passed through three airports in a country between 2005 and 2025.","이 선 그래프는 2005년부터 2025년까지 한 나라의 세 공항을 이용한 승객 수를 백만 명 단위로 보여 준다.","passed through|between ... and"],
+    ["o","Overall, Airports A and B handled more passengers at the end of the period than at the start, whereas Airport C saw a decline, and all three experienced a sharp fall in 2020.","전반적으로 A 공항과 B 공항은 기간 초보다 기간 말에 더 많은 승객을 처리한 반면 C 공항은 감소세를 보였으며, 세 공항 모두 2020년에 급격한 하락을 겪었다.","handled more passengers|whereas|experienced a sharp fall"],
+    ["o","Airport A was the busiest throughout.","A 공항은 기간 내내 가장 붐볐다.","the busiest|throughout"],
+    ["b1","In 2005, Airport A served 22 million passengers, compared with 15 million at Airport C and just 8 million at Airport B.","2005년에 A 공항은 2,200만 명의 승객을 맞았는데, C 공항은 1,500만 명, B 공항은 800만 명에 불과했다.","served|compared with|just"],
+    ["b1","Over the next decade, the figure for Airport A climbed steadily to 31 million, while Airport B more than doubled its passenger numbers to 18 million.","이후 10년 동안 A 공항의 수치는 3,100만 명으로 꾸준히 올랐고, B 공항은 승객 수를 두 배 넘게 늘려 1,800만 명이 되었다.","climbed steadily to|more than doubled"],
+    ["b1","Airport C, by contrast, experienced a gradual decline to 12 million in 2015, which meant that it was overtaken by Airport B.","반면 C 공항은 2015년에 1,200만 명으로 점차 감소했고, 그 결과 B 공항에 추월당했다.","experienced a gradual decline to|was overtaken by"],
+    ["b2","In 2020, passenger numbers dropped sharply at all three airports, with Airport A's total more than halving to 14 million.","2020년에는 세 공항 모두 승객 수가 급감했는데, A 공항의 총수는 절반 넘게 줄어 1,400만 명이 되었다.","dropped sharply|more than halving to"],
+    ["b2","By 2025, however, Airports A and B had recovered strongly, reaching record highs of 34 million and 24 million.","그러나 2025년에는 A 공항과 B 공항이 강하게 회복하여 각각 3,400만 명과 2,400만 명으로 최고치를 기록했다.","had recovered strongly|reaching record highs of"],
+    ["b2","Airport C, on the other hand, recovered only partially, to 8 million, roughly half of its 2005 figure.","반면 C 공항은 일부만 회복하여 800만 명이 되었는데, 이는 2005년 수치의 약 절반이었다.","recovered only partially|roughly half of"]
+  ]
+},
+
+/* ───────── TABLE (추가) ───────── */
+{
+  id: "t1-table-03", type: "table", added: "2026-12-03",
+  prompt: "The table below shows the percentage of workers in four age groups who used different methods of transport to travel to work in a city in 2025.",
+  charts: [{"kind":"table","title":"How workers travelled to work, by age group (%), 2025","head":["Age group","Car","Public transport","Cycling","Walking"],"rows":[["18–29","25","45","18","12"],["30–44","48","32","12","8"],["45–59","58","28","6","8"],["60+","52","30","3","15"]]}],
+  s: [
+    ["i","The table compares the proportion of workers in four age groups who used four modes of transport to commute in a city in 2025.","이 표는 2025년 한 도시에서 네 연령대의 근로자들이 출퇴근에 네 가지 교통수단을 각각 얼마나 이용했는지 그 비율을 비교한다.","compares the proportion of|modes of transport|commute"],
+    ["o","Overall, driving was the most common way of getting to work for every age group except the youngest, who relied most heavily on public transport.","전반적으로 가장 젊은 연령대를 제외한 모든 연령대에서 운전이 가장 흔한 출근 방법이었으며, 가장 젊은 연령대는 대중교통에 가장 크게 의존했다.","the most common way of|except|relied most heavily on"],
+    ["o","It is also clear that cycling became less popular with age.","또한 나이가 많을수록 자전거 이용이 줄었다는 점도 분명하다.","It is also clear that|with age"],
+    ["b1","Among workers aged 18 to 29, public transport was by far the most popular option (45%), while only a quarter travelled by car.","18~29세 근로자 사이에서는 대중교통이 단연 가장 인기 있는 선택(45%)이었고, 4분의 1만이 자동차로 출근했다.","by far the most popular option|only a quarter of"],
+    ["b1","This group also had the highest proportion of cyclists (18%), and a further 12% walked.","이 집단은 자전거 이용자 비율도 가장 높았고(18%), 12%는 걸어서 출근했다.","the highest proportion of|a further"],
+    ["b1","For those aged 30 to 44, the car became the main mode of transport (48%), with public transport in second place at 32%.","30~44세에서는 자동차가 주된 교통수단(48%)이 되었고, 대중교통이 32%로 2위였다.","the main mode of transport|in second place at"],
+    ["b2","Car use peaked among 45- to 59-year-olds, more than half of whom (58%) drove to work, while 28% took public transport.","자동차 이용은 45~59세에서 가장 높았는데, 이들 중 절반 이상(58%)이 차로 출근했고 28%는 대중교통을 이용했다.","peaked among|more than half of whom"],
+    ["b2","In the oldest group, the figure for driving was slightly lower, at 52%, and 30% used public transport.","가장 나이 든 집단에서는 운전 비율이 52%로 약간 낮았고, 30%가 대중교통을 이용했다.","the figure for|slightly lower"],
+    ["b2","Interestingly, workers aged 60 and over were the most likely to walk (15%) but the least likely to cycle (3%).","흥미롭게도 60세 이상 근로자는 걸어서 출근할 가능성이 가장 높았지만(15%) 자전거를 탈 가능성은 가장 낮았다(3%).","the most likely to|the least likely to"]
+  ]
 }
 
 );

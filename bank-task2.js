@@ -319,6 +319,45 @@
     ["b2","Government-funded care homes and home-visit services can therefore relieve families of a burden they cannot carry alone.","따라서 정부가 지원하는 요양원과 방문 돌봄 서비스는 가족이 혼자 짊어질 수 없는 부담을 덜어 줄 수 있다.","can therefore relieve ... of|a burden"],
     ["c","In conclusion, although families have an important role to play in caring for the elderly, I believe governments should share this responsibility by funding care services and supporting family carers.","결론적으로 가족이 노인 돌봄에서 중요한 역할을 맡고 있지만, 나는 정부가 돌봄 서비스에 예산을 지원하고 가족 돌봄 제공자를 지원함으로써 이 책임을 함께 나눠야 한다고 생각한다.","have an important role to play in|share this responsibility|family carers"]
   ]
+},
+
+/* ───────── TRANSPORT ───────── */
+{
+  id: "t2-transport-01", topic: "transport", qtype: "positive", added: "2026-12-03",
+  prompt: "In many cities around the world, cars are being banned from city centres, and these areas are being turned into zones for pedestrians and cyclists. Is this a positive or negative development?",
+  s: [
+    ["i","In recent years, a growing number of cities have closed their central districts to private cars and given the space to pedestrians and cyclists.","최근 몇 년 동안 점점 더 많은 도시가 도심 지역에 자가용 진입을 막고 그 공간을 보행자와 자전거 이용자에게 내주었다.","a growing number of|closed ... to private cars"],
+    ["i","Although this policy can cause inconvenience for some groups, I believe it is a largely positive development.","이 정책이 일부 집단에게 불편을 줄 수 있지만, 나는 이것이 대체로 긍정적인 변화라고 생각한다.","cause inconvenience for|a largely positive development"],
+    ["b1","The most obvious benefit of car-free city centres is cleaner and quieter streets.","차 없는 도심의 가장 분명한 이점은 더 깨끗하고 조용한 거리다.","The most obvious benefit of|car-free"],
+    ["b1","Traffic is a major source of air pollution in urban areas, so removing cars from busy districts can significantly improve the quality of the air that residents and visitors breathe.","교통은 도시 지역 대기 오염의 주요 원인이므로, 번화한 지역에서 차를 없애면 주민과 방문객이 마시는 공기의 질을 크게 개선할 수 있다.","a major source of|significantly improve"],
+    ["b1","Pedestrian zones are also safer, as people no longer need to worry about being hit by vehicles, which makes them particularly attractive to families with young children.","보행자 구역은 사람들이 더 이상 차에 치일 걱정을 할 필요가 없어 더 안전하며, 이 때문에 어린 자녀를 둔 가족에게 특히 매력적이다.","no longer need to worry about|particularly attractive to"],
+    ["b1","Furthermore, car-free areas often become livelier places, since people tend to walk slowly, stop at cafés and browse in shops, which can benefit local businesses.","게다가 차 없는 구역은 사람들이 천천히 걷고 카페에 들르고 가게를 둘러보는 경향이 있어 더 활기찬 곳이 되는 경우가 많으며, 이는 지역 상점에 도움이 될 수 있다.","livelier places|tend to|browse in shops"],
+    ["b2","Admittedly, banning cars may create problems for certain people.","물론 차량 통행을 금지하면 일부 사람들에게 문제가 생길 수 있다.","Admittedly|create problems for"],
+    ["b2","Elderly and disabled residents, for instance, may find it harder to reach shops and services if they can no longer be driven to the door.","예를 들어 노인과 장애가 있는 주민은 더 이상 문 앞까지 차로 갈 수 없게 되면 상점과 각종 서비스를 이용하기가 더 어려워질 수 있다.","may find it harder to|be driven to the door"],
+    ["b2","Delivery companies and shop owners may also face higher costs if goods have to be transported in smaller vehicles or at restricted times.","물건을 더 작은 차량으로, 또는 제한된 시간에만 운반해야 한다면 배송 업체와 상점 주인도 더 많은 비용을 부담하게 될 수 있다.","face higher costs|at restricted times"],
+    ["b2","However, these difficulties can largely be overcome through careful planning, such as allowing exemptions for disabled drivers, setting delivery hours early in the morning and providing frequent public transport to the edge of the zone.","그러나 장애인 운전자에게 예외를 허용하고, 배송 시간을 이른 아침으로 정하고, 구역 경계까지 대중교통을 자주 운행하는 등 신중한 계획을 통해 이런 어려움은 대부분 극복할 수 있다.","can largely be overcome through|allowing exemptions for"],
+    ["c","In conclusion, while car-free city centres may inconvenience some people, I am convinced that the improvements in air quality, safety and street life make this a positive trend, provided that the needs of vulnerable groups are taken into account.","결론적으로 차 없는 도심이 일부 사람들에게 불편을 줄 수 있지만, 취약 계층의 필요를 고려한다면 공기 질, 안전, 거리의 활기가 좋아지는 점에서 이는 긍정적인 추세라고 나는 확신한다.","I am convinced that|provided that|are taken into account"]
+  ]
+},
+
+/* ───────── MEDIA ───────── */
+{
+  id: "t2-media-01", topic: "media", qtype: "advdis", added: "2026-12-03",
+  prompt: "Many companies now pay social media influencers to promote their products instead of using traditional forms of advertising. What are the advantages and disadvantages of this trend?",
+  s: [
+    ["i","Rather than relying solely on television commercials and print advertisements, many businesses now pay popular social media users to promote their goods.","많은 기업이 이제 TV 광고와 인쇄 광고에만 의존하기보다 인기 있는 소셜 미디어 사용자에게 돈을 주고 제품을 홍보하게 한다.","Rather than relying solely on|promote their goods"],
+    ["i","This approach offers clear benefits for companies, but it also raises serious concerns for consumers.","이 방식은 기업에 분명한 이점을 주지만 소비자에게는 심각한 우려도 낳는다.","offers clear benefits for|raises serious concerns"],
+    ["b1","The main advantage of influencer marketing is that it allows companies to reach specific groups of customers very precisely.","인플루언서 마케팅의 주된 장점은 기업이 특정 고객층에게 매우 정확하게 다가갈 수 있게 해 준다는 것이다.","The main advantage of ... is that|reach specific groups of"],
+    ["b1","An influencer who posts about fitness, for example, is followed mainly by people interested in exercise, so a sportswear brand can target exactly the audience it wants.","예를 들어 운동에 관한 글을 올리는 인플루언서는 주로 운동에 관심 있는 사람들이 팔로우하므로, 스포츠 의류 브랜드는 원하는 고객층을 정확히 겨냥할 수 있다.","is followed mainly by|target exactly the audience"],
+    ["b1","This is often far cheaper than a national television campaign, which makes it particularly attractive to small businesses with limited budgets.","이는 전국 TV 광고 캠페인보다 훨씬 저렴한 경우가 많아, 예산이 한정된 소규모 기업에 특히 매력적이다.","far cheaper than|with limited budgets"],
+    ["b1","In addition, followers tend to trust influencers more than conventional advertisements, because their recommendations feel personal and are presented as part of everyday life.","또한 팔로워들은 기존 광고보다 인플루언서를 더 신뢰하는 경향이 있는데, 그들의 추천이 개인적으로 느껴지고 일상의 일부처럼 제시되기 때문이다.","tend to trust|are presented as part of"],
+    ["b2","However, this sense of trust is also the main drawback of the trend.","그러나 바로 이 신뢰감이 이 추세의 가장 큰 단점이기도 하다.","this sense of trust|the main drawback of"],
+    ["b2","Many viewers, especially teenagers, may not realise that a post has been paid for, and may therefore believe they are receiving honest advice rather than a sales pitch.","많은 시청자, 특히 십 대는 게시물이 광고비를 받고 만들어졌다는 사실을 깨닫지 못해, 판매 권유가 아니라 솔직한 조언을 받고 있다고 믿을 수 있다.","has been paid for|rather than a sales pitch"],
+    ["b2","Since such content often appears alongside ordinary posts, the line between entertainment and advertising becomes increasingly blurred.","이런 콘텐츠는 일반 게시물 사이에 섞여 나오는 경우가 많아, 오락과 광고의 경계가 점점 더 흐려진다.","appears alongside|the line between ... becomes blurred"],
+    ["b2","Influencers may also promote products they have never actually used, or exaggerate their benefits, in order to secure more sponsorship deals.","인플루언서들은 더 많은 협찬 계약을 따내기 위해 실제로 써 본 적 없는 제품을 홍보하거나 그 효과를 과장할 수도 있다.","exaggerate their benefits|secure more sponsorship deals"],
+    ["b2","Furthermore, constant exposure to images of luxury goods and idealised lifestyles can put pressure on young people to spend money they do not have.","게다가 명품과 이상화된 생활 방식의 이미지에 끊임없이 노출되면 젊은이들이 가지고 있지도 않은 돈을 쓰도록 압박을 받을 수 있다.","constant exposure to|put pressure on ... to"],
+    ["c","In conclusion, influencer marketing gives companies an affordable and highly targeted way to advertise, but it can mislead consumers and encourage excessive spending, so I believe clearer rules on labelling sponsored content are needed.","결론적으로 인플루언서 마케팅은 기업에 저렴하고 매우 정밀하게 겨냥된 광고 방법을 제공하지만 소비자를 오도하고 과소비를 부추길 수 있으므로, 나는 협찬 콘텐츠 표시에 관한 더 명확한 규정이 필요하다고 생각한다.","highly targeted|mislead consumers|labelling sponsored content"]
+  ]
 }
 
 );
