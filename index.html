@@ -174,11 +174,13 @@ textarea.line.bad{border-color:var(--red);animation:shake .3s} textarea.line.goo
  * ASK_CODE: 수강생 코드를 받을지 여부
  */
 const CONFIG = {
-  SCRIPT_URL: "",
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbweU4YD38eczZTCOPGGboE1hIIfjfxNvIzCvTrdVp3SEaZl6v-CVU6E6OArCfMd_J1HKg/exec",
   ASK_CODE: false,
   ACADEMY: "WonderSpeak"
 };
 
+CONFIG.ASK_CODE = CONFIG.ASK_CODE || LS_get0("iw_askcode");
+function LS_get0(k) { try { return JSON.parse(localStorage.getItem(k)) === true; } catch (e) { return false; } }
 /* ════════ 기본 데이터 ════════ */
 const BANK = window.BANK;
 const T1TYPES = {
@@ -440,6 +442,10 @@ async function doSubmit(text, name, code) {
       action: "submit", name, code, task: t, qid: q.id, cat: catInfo(q).en, prompt: q.prompt, visual: q.charts ? Charts.describe(q.charts) : "",
       answer: text, words: wordCount(text), minutes }) });
     const j = await r.json();
+    if (!j.ok && /수강생 코드/.test(j.error || "")) {
+      CONFIG.ASK_CODE = true; LS.set("iw_askcode", true); LS.set("iw_code", "");
+      go("real", q); $("#essay").value = text; toast(code ? "수강생 코드가 맞지 않아요. 다시 확인해 주세요." : "수강생 코드가 필요해요.", 3500); nameModal(text); return;
+    }
     if (!j.ok) throw new Error(j.error || "제출 실패");
     LS.set("iw_draft_" + q.id, "");
     go("result", q, text, { ok: true, band: j.band, minutes });
