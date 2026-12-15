@@ -358,6 +358,44 @@
     ["b2","Furthermore, constant exposure to images of luxury goods and idealised lifestyles can put pressure on young people to spend money they do not have.","게다가 명품과 이상화된 생활 방식의 이미지에 끊임없이 노출되면 젊은이들이 가지고 있지도 않은 돈을 쓰도록 압박을 받을 수 있다.","constant exposure to|put pressure on ... to"],
     ["c","In conclusion, influencer marketing gives companies an affordable and highly targeted way to advertise, but it can mislead consumers and encourage excessive spending, so I believe clearer rules on labelling sponsored content are needed.","결론적으로 인플루언서 마케팅은 기업에 저렴하고 매우 정밀하게 겨냥된 광고 방법을 제공하지만 소비자를 오도하고 과소비를 부추길 수 있으므로, 나는 협찬 콘텐츠 표시에 관한 더 명확한 규정이 필요하다고 생각한다.","highly targeted|mislead consumers|labelling sponsored content"]
   ]
+},
+
+/* ───────── CULTURE ───────── */
+{
+  id: "t2-culture-01", topic: "culture", qtype: "twopart", added: "2026-12-15",
+  prompt: "Nowadays, many tourists choose to travel abroad to experience the everyday life of local people, such as their food and customs, rather than to visit famous landmarks. Why is this happening? Is this a positive or negative development?",
+  s: [
+    ["i","These days, an increasing number of travellers are less interested in ticking off famous sights and more interested in experiencing how local people live, eat and celebrate.","요즘 점점 더 많은 여행자가 유명 명소를 하나씩 둘러보는 것보다 현지 사람들이 어떻게 살고, 먹고, 축제를 즐기는지 경험하는 데 더 관심을 둔다.","ticking off famous sights|more interested in experiencing"],
+    ["i","This essay will argue that this shift is driven mainly by social media and repeat travel, and that it is, on balance, a positive development.","이 글은 이러한 변화가 주로 소셜 미디어와 같은 나라를 반복해서 찾는 여행 때문이며, 대체로 긍정적인 변화라고 주장할 것이다.","is driven mainly by|on balance"],
+    ["b1","There are two main reasons for this trend.","이러한 추세에는 두 가지 주된 이유가 있다.","There are two main reasons for"],
+    ["b1","Firstly, social media has made famous landmarks so familiar that many people feel they have already seen them, whereas a meal in a family-run restaurant or a visit to a local market offers something genuinely new to share online.","첫째, 소셜 미디어 때문에 유명 명소가 너무 익숙해져서 많은 사람이 이미 그곳을 본 것처럼 느끼는 반면, 가족이 운영하는 식당에서의 식사나 현지 시장 방문은 온라인에 공유할 진짜 새로운 경험을 준다.","so familiar that|family-run|genuinely new"],
+    ["b1","Secondly, as air travel has become more affordable, many people now visit the same country several times, and once they have seen the main attractions, they naturally look for deeper and more authentic experiences.","둘째, 항공 여행이 더 저렴해지면서 많은 사람이 같은 나라를 여러 번 방문하게 되었고, 주요 관광지를 한 번 보고 나면 자연스럽게 더 깊고 진정성 있는 경험을 찾게 된다.","has become more affordable|once they have seen|authentic experiences"],
+    ["b2","In my view, this development brings clear benefits for both visitors and host communities.","내가 보기에 이러한 변화는 방문객과 현지 공동체 모두에게 분명한 이점을 가져다준다.","brings clear benefits for|host communities"],
+    ["b2","Tourists who spend time in ordinary neighbourhoods tend to gain a better understanding of another culture, which can reduce stereotypes and encourage mutual respect.","평범한 동네에서 시간을 보내는 관광객은 다른 문화를 더 잘 이해하게 되는 경향이 있으며, 이는 고정관념을 줄이고 서로에 대한 존중을 북돋울 수 있다.","gain a better understanding of|reduce stereotypes|mutual respect"],
+    ["b2","Moreover, their money is more likely to go directly to small local businesses, such as street vendors and family guesthouses, rather than to large international hotel chains.","게다가 그들이 쓰는 돈은 대형 국제 호텔 체인보다는 노점상이나 가족 운영 게스트하우스 같은 작은 현지 업체로 직접 갈 가능성이 더 크다.","is more likely to go directly to|rather than"],
+    ["b2","Admittedly, if too many visitors crowd into residential areas, local people may feel that their daily lives are being disturbed, and rents may rise as homes are turned into holiday lets.","물론 너무 많은 방문객이 주거 지역으로 몰려들면 현지 주민은 일상이 방해받는다고 느낄 수 있고, 주택이 단기 임대 숙소로 바뀌면서 집세가 오를 수도 있다.","Admittedly|crowd into|holiday lets"],
+    ["b2","However, this risk can be managed through sensible regulation, such as limiting the number of short-term rentals in popular districts.","그러나 이러한 위험은 인기 지역의 단기 임대 숙소 수를 제한하는 것 같은 합리적인 규제로 관리할 수 있다.","can be managed through|sensible regulation|short-term rentals"],
+    ["c","In conclusion, the growing desire to experience local culture stems largely from the influence of social media and more frequent travel, and I believe it is a positive trend as long as the interests of residents are protected.","결론적으로 현지 문화를 경험하려는 욕구가 커지는 것은 주로 소셜 미디어의 영향과 더 잦아진 여행에서 비롯되며, 나는 주민들의 이익이 보호되는 한 이것이 긍정적인 추세라고 생각한다.","stems largely from|as long as|the interests of residents"]
+  ]
+},
+
+/* ───────── SPORT ───────── */
+{
+  id: "t2-sport-01", topic: "sport", qtype: "outweigh", added: "2026-12-15",
+  prompt: "Many countries compete to host major international sporting events, such as the Olympic Games or the World Cup. Do the advantages of hosting such events outweigh the disadvantages?",
+  s: [
+    ["i","Hosting a major international sporting event such as the Olympic Games is often seen as a great honour, and many countries spend years competing for the opportunity.","올림픽 같은 대형 국제 스포츠 행사를 개최하는 것은 흔히 큰 영광으로 여겨지며, 많은 나라가 그 기회를 얻기 위해 수년 동안 경쟁한다.","is often seen as a great honour|competing for the opportunity"],
+    ["i","Although such events can bring lasting benefits, I believe that for many host nations the disadvantages outweigh the advantages.","이러한 행사가 오래가는 이점을 가져올 수도 있지만, 나는 많은 개최국에게는 단점이 장점보다 크다고 생각한다.","bring lasting benefits|host nations|outweigh"],
+    ["b1","Admittedly, hosting a global tournament can offer significant benefits.","물론 세계적인 대회를 개최하면 상당한 이점을 얻을 수 있다.","Admittedly|offer significant benefits"],
+    ["b1","It attracts large numbers of foreign visitors, who spend money on hotels, restaurants and transport, and it gives the host country valuable international publicity.","대회는 많은 외국인 방문객을 끌어들여 이들이 호텔, 식당, 교통에 돈을 쓰게 하고, 개최국에 귀중한 국제적 홍보 효과를 준다.","attracts large numbers of|valuable international publicity"],
+    ["b1","The excitement surrounding the event may also inspire young people in the host country to take up sport themselves.","행사를 둘러싼 열기는 개최국의 젊은이들이 직접 운동을 시작하도록 자극할 수도 있다.","The excitement surrounding|inspire ... to take up sport"],
+    ["b1","In some cases, the event also leaves a positive legacy; for example, the London 2012 Olympics were used to regenerate a former industrial area of east London, which now contains new housing, parks and sports facilities.","어떤 경우에는 행사가 긍정적인 유산을 남기기도 한다. 예를 들어 2012년 런던 올림픽은 런던 동부의 옛 산업 지역을 재생하는 데 활용되었고, 그곳에는 이제 새 주택, 공원, 스포츠 시설이 있다.","leaves a positive legacy|were used to regenerate|a former industrial area"],
+    ["b2","Nevertheless, the costs are frequently enormous and often far higher than originally planned.","그럼에도 비용은 엄청난 경우가 많고, 처음 계획보다 훨씬 더 많이 드는 경우가 흔하다.","Nevertheless|far higher than originally planned"],
+    ["b2","Montreal, for instance, took around thirty years to pay off the debts from the 1976 Olympic Games, which meant that taxpayers continued to bear the burden long after the event had ended.","예를 들어 몬트리올은 1976년 올림픽으로 생긴 빚을 갚는 데 약 30년이 걸렸고, 이는 행사가 끝나고 한참 뒤까지 납세자들이 그 부담을 계속 짊어졌다는 뜻이었다.","took around thirty years to pay off|bear the burden"],
+    ["b2","Furthermore, many stadiums built for a few weeks of competition are rarely used afterwards and become expensive to maintain.","게다가 몇 주간의 경기를 위해 지은 많은 경기장은 이후 거의 쓰이지 않아 유지하는 데 많은 비용이 든다.","are rarely used afterwards|expensive to maintain"],
+    ["b2","The money spent on these projects could arguably have been invested in hospitals, schools or public transport, which would benefit citizens every day rather than for a few weeks.","이런 사업에 쓴 돈은 병원, 학교, 대중교통에 투자될 수도 있었을 것이며, 그랬다면 몇 주가 아니라 매일 시민들에게 도움이 되었을 것이다.","could arguably have been invested in|rather than"],
+    ["c","In conclusion, while hosting a major sporting event can boost tourism and transform neglected areas, I believe the huge financial risks and the problem of unused venues mean that the drawbacks generally outweigh the benefits, unless a country plans carefully how every facility will be used in the future.","결론적으로 대형 스포츠 행사 개최가 관광을 활성화하고 낙후된 지역을 바꿀 수 있지만, 나라가 모든 시설을 앞으로 어떻게 활용할지 신중하게 계획하지 않는 한, 막대한 재정 위험과 쓰이지 않는 경기장 문제 때문에 대체로 단점이 장점보다 크다고 나는 생각한다.","boost tourism|the drawbacks generally outweigh the benefits|unless"]
+  ]
 }
 
 );

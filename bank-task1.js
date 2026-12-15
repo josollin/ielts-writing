@@ -265,6 +265,41 @@
     ["b2","In the oldest group, the figure for driving was slightly lower, at 52%, and 30% used public transport.","가장 나이 든 집단에서는 운전 비율이 52%로 약간 낮았고, 30%가 대중교통을 이용했다.","the figure for|slightly lower"],
     ["b2","Interestingly, workers aged 60 and over were the most likely to walk (15%) but the least likely to cycle (3%).","흥미롭게도 60세 이상 근로자는 걸어서 출근할 가능성이 가장 높았지만(15%) 자전거를 탈 가능성은 가장 낮았다(3%).","the most likely to|the least likely to"]
   ]
+},
+
+/* ───────── PROCESS (추가) ───────── */
+{
+  id: "t1-process-03", type: "process", added: "2026-12-15",
+  prompt: "The diagram below shows how rainwater is collected and treated for use in a house.",
+  charts: [{"kind":"process","title":"Collecting and treating rainwater for household use","cycle":false,"steps":[{"t":"Collection","d":"Rain flows from the roof into gutters"},{"t":"Filtering","d":"Mesh filter removes leaves and dirt"},{"t":"Storage","d":"Water stored in an underground tank"},{"t":"Pumping","d":"Electric pump moves water to the house"},{"t":"Treatment","d":"Fine filter removes small particles; UV light kills bacteria"},{"t":"Use","d":"Used for toilets, washing machines and gardens"}]}],
+  s: [
+    ["i","The diagram illustrates how rainwater is collected from the roof of a house and treated so that it can be used in the home.","이 도표는 빗물이 집 지붕에서 모아져 가정에서 쓸 수 있도록 처리되는 과정을 보여 준다.","is collected from|so that it can be used"],
+    ["o","Overall, the process consists of six stages, beginning with the collection of rain on the roof and ending with the use of the treated water for various household purposes.","전반적으로 이 과정은 6단계로 이루어지며, 지붕에서 빗물을 모으는 것으로 시작해 처리된 물을 여러 가정용 목적으로 쓰는 것으로 끝난다.","consists of six stages|beginning with ... and ending with"],
+    ["o","The water is cleaned twice, once before it is stored and once before it is used.","물은 저장되기 전에 한 번, 사용되기 전에 한 번, 이렇게 두 번 정화된다.","is cleaned twice|once before"],
+    ["b1","First, rain falls onto the roof of the house and runs into the gutters.","먼저 비가 집 지붕에 떨어져 빗물받이로 흘러 들어간다.","falls onto|runs into the gutters"],
+    ["b1","From there, it passes through a mesh filter, which removes leaves and dirt.","그곳에서 빗물은 망 필터를 통과하며, 이 필터가 나뭇잎과 먼지를 걸러 낸다.","From there|passes through|which removes"],
+    ["b1","The filtered water is then stored in a large tank that is located underground.","걸러진 물은 그다음 지하에 있는 큰 탱크에 저장된다.","is then stored in|is located underground"],
+    ["b2","When the water is needed, an electric pump is used to move it from the tank to the house.","물이 필요할 때는 전기 펌프를 이용해 탱크에서 집으로 물을 옮긴다.","When the water is needed|is used to move"],
+    ["b2","Before it can be used, the water undergoes a second treatment stage, in which a fine filter removes small particles and ultraviolet light kills any bacteria.","사용되기 전에 물은 두 번째 처리 단계를 거치는데, 이 단계에서 미세 필터가 작은 입자를 제거하고 자외선이 세균을 죽인다.","undergoes a second treatment stage|in which"],
+    ["b2","Finally, the clean water is supplied for household purposes, such as flushing toilets, running washing machines and watering the garden.","마지막으로 깨끗해진 물은 변기 물 내리기, 세탁기 돌리기, 정원에 물 주기 같은 가정용 목적으로 공급된다.","is supplied for|household purposes|such as"]
+  ]
+},
+
+/* ───────── MAP (추가) ───────── */
+{
+  id: "t1-map-03", type: "map", added: "2026-12-15",
+  prompt: "The maps below show a university campus in 2005 and today.",
+  charts: [{"kind":"map","title":"2005","items":[{"x":0,"y":250,"w":400,"h":30,"c":"road","label":"Main Road"},{"x":20,"y":108,"w":365,"h":16,"c":"road","label":"Campus Road","lx":100,"ly":120},{"x":190,"y":124,"w":20,"h":126,"c":"road","label":""},{"x":30,"y":25,"w":140,"h":70,"c":"bld","label":"Lecture Halls"},{"x":195,"y":25,"w":70,"h":70,"c":"bld","label":"Library"},{"x":305,"y":40,"w":70,"h":55,"c":"water","label":"Lake"},{"x":30,"y":140,"w":145,"h":80,"c":"park","label":"Sports Field"},{"x":225,"y":140,"w":155,"h":80,"c":"car","label":"Car Park"}]},{"kind":"map","title":"Today","items":[{"x":0,"y":250,"w":400,"h":30,"c":"road","label":"Main Road"},{"x":20,"y":108,"w":365,"h":16,"c":"ped","label":"Pedestrian Walkway","lx":100,"ly":120},{"x":190,"y":124,"w":20,"h":126,"c":"road","label":""},{"x":30,"y":25,"w":140,"h":70,"c":"bld","label":"Lecture Halls"},{"x":195,"y":25,"w":70,"h":70,"c":"bld","label":"Library"},{"x":267,"y":25,"w":28,"h":70,"c":"new","label":"Extension"},{"x":305,"y":40,"w":70,"h":55,"c":"water","label":"Lake"},{"x":30,"y":140,"w":80,"h":80,"c":"park","label":"Sports Field"},{"x":115,"y":140,"w":60,"h":80,"c":"new","label":"Sports Centre"},{"x":225,"y":140,"w":155,"h":80,"c":"new","label":"Student Housing"},{"x":215,"y":226,"w":50,"h":20,"c":"new","label":"Bus Stop"}]}],
+  s: [
+    ["i","The maps illustrate the changes that have taken place on a university campus since 2005.","이 지도들은 2005년 이후 한 대학 캠퍼스에서 일어난 변화를 보여 준다.","the changes that have taken place|since"],
+    ["o","Overall, the campus has been developed with new housing and sports facilities, while space for cars has been reduced in favour of pedestrians and public transport.","전반적으로 캠퍼스에는 새 주거 시설과 스포츠 시설이 들어섰고, 자동차를 위한 공간은 줄어든 대신 보행자와 대중교통을 위한 공간이 늘었다.","has been developed with|in favour of"],
+    ["b1","In 2005, an entrance road led north from Main Road, on the southern edge of the campus, to an east–west road across the middle of the site.","2005년에는 캠퍼스 남쪽 가장자리의 Main Road에서 진입로가 북쪽으로 뻗어, 부지 한가운데를 동서로 가로지르는 도로와 이어졌다.","led north from|on the southern edge of|across the middle of"],
+    ["b1","To the north of this road stood the lecture halls in the west, the library to the east of them and a lake in the north-east corner.","이 도로의 북쪽에는 서쪽에 강의동이, 그 동쪽에 도서관이, 북동쪽 모퉁이에 호수가 있었다.","To the north of this road stood|in the north-east corner"],
+    ["b1","The southern half of the campus was occupied by a sports field on the western side and a large car park on the eastern side.","캠퍼스의 남쪽 절반은 서쪽의 운동장과 동쪽의 넓은 주차장이 차지하고 있었다.","was occupied by|on the western side"],
+    ["b2","Today, the lecture halls and the lake remain unchanged, but the library has been extended to the east.","현재 강의동과 호수는 그대로 남아 있지만, 도서관은 동쪽으로 증축되었다.","remain unchanged|has been extended to the east"],
+    ["b2","The east–west road has been converted into a pedestrian walkway, and the car park has been replaced by student housing.","동서 방향 도로는 보행자 통로로 바뀌었고, 주차장 자리에는 학생 기숙사가 들어섰다.","has been converted into|has been replaced by"],
+    ["b2","In addition, the sports field has been reduced in size to make way for a new sports centre, and a bus stop has been added on Main Road next to the entrance.","또한 운동장은 새 스포츠 센터가 들어설 수 있도록 규모가 줄었고, 입구 옆 Main Road에는 버스 정류장이 새로 생겼다.","has been reduced in size|to make way for|next to the entrance"]
+  ]
 }
 
 );
