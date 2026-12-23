@@ -56,11 +56,12 @@ function findRow(sh, id) {
 function rowObj(v) {
   const o = {}; HEAD.forEach((h, i) => o[h] = v[i]);
   const parse = s => { try { return s ? JSON.parse(s) : null; } catch (e) { return null; } };
+  const ai = parse(o["AI피드백"]);
   return {
     id: o.id, ts: o["제출시각"] instanceof Date ? Utilities.formatDate(o["제출시각"], "Asia/Seoul", "yyyy-MM-dd HH:mm") : String(o["제출시각"]),
     name: o["이름"], task: o.Task, cat: o["유형"], qid: o["문제ID"], words: o["단어수"], minutes: o["사용시간(분)"],
     band: o["AI예상밴드"], tband: o["선생님밴드"], status: o["상태"], answer: o["답안"], prompt: o["문제"], visual: o["시각자료"],
-    ai: parse(o["AI피드백"]), teacher: parse(o["선생님피드백"])
+    ai: ai && !ai.error ? ai : null, aiError: ai && ai.error || "", teacher: parse(o["선생님피드백"])
   };
 }
 
@@ -84,6 +85,7 @@ function submit(b, P) {
     sh.getRange(r, C["AI피드백"]).setValue(JSON.stringify(ai));
   } catch (err) {
     console.error("AI 실패: " + err);
+    sh.getRange(findRow(sh, id), C["AI피드백"]).setValue(JSON.stringify({ error: String(err && err.message || err) }));
   }
   return { ok: true, id: id, band: band };
 }
@@ -111,25 +113,60 @@ function askClaude(task, prompt, visual, answer, words, minutes) {
   ].join("\n");
   const user = "QUESTION:\n" + prompt + (visual ? "\n\nVISUAL DATA:\n" + visual : "") +
     "\n\nCANDIDATE RESPONSE (" + words + " words, " + minutes + " minutes):\n" + answer;
-  const models = [P.getProperty("MODEL") || "claude-sonnet-5-5", "claude-haiku-5-5"];
-  let lastErr;
-  for (let i = 0; i < models.length; i++) {
+  // 생각(thinking)에 쓰는 분량도 max_tokens에 포함돼요. 너무 작으면 채점 결과가 중간에 잘려요.
+  const main = P.getProperty("MODEL") || "claude-sonnet-5-5", backup = "claude-haiku-5-5";
+  const tries = [
+    { model: main, cfg: { effort: "low", format: { type: "json_schema", schema: feedbackSchema() } } },
+    { model: backup, cfg: { effort: "low", format: { type: "json_schema", schema: feedbackSchema() } } },
+    { model: backup, cfg: null }
+  ];
+  const errs = [];
+  for (let i = 0; i < tries.length; i++) {
+    const t = tries[i];
     try {
+      const req = { model: t.model, max_tokens: 12000, system: sys, messages: [{ role: "user", content: user }] };
+      if (t.cfg) req.output_config = t.cfg;
       const res = UrlFetchApp.fetch("https://api.anthropic.com/v1/messages", {
         method: "post", contentType: "application/json", muteHttpExceptions: true,
         headers: { "x-api-key": key, "anthropic-version": "2023-06-01" },
-        payload: JSON.stringify({ model: models[i], max_tokens: 2500, system: sys, messages: [{ role: "user", content: user }] })
+        payload: JSON.stringify(req)
       });
       const code = res.getResponseCode(), body = res.getContentText();
-      if (code !== 200) throw new Error("API " + code + ": " + body.slice(0, 200));
-      const text = JSON.parse(body).content.map(c => c.text || "").join("");
-      const json = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
-      json.overall = roundBand(["TA", "CC", "LR", "GRA"].reduce((a, k) => a + Number(json.criteria[k].band), 0) / 4);
-      json.model = models[i];
+      if (code !== 200) {
+        const e = new Error("API " + code + ": " + body.slice(0, 200));
+        e.stop = code === 401 || code === 403 || /credit balance/i.test(body); // 키·결제 문제는 다시 해도 같아요
+        throw e;
+      }
+      const data = JSON.parse(body);
+      if (data.stop_reason === "max_tokens") throw new Error("채점 결과가 길이 제한에 걸려 잘렸어요.");
+      const text = (data.content || []).filter(c => c.type === "text").map(c => c.text).join("");
+      const a = text.indexOf("{"), z = text.lastIndexOf("}");
+      if (a < 0 || z < a) throw new Error("채점 결과가 비어 있어요 (" + data.stop_reason + ").");
+      const json = JSON.parse(text.slice(a, z + 1));
+      const bands = ["TA", "CC", "LR", "GRA"].map(k => Number(json.criteria[k].band));
+      if (bands.some(b => !(b >= 0 && b <= 9))) throw new Error("밴드 점수를 읽을 수 없어요.");
+      json.overall = roundBand(bands.reduce((x, y) => x + y, 0) / 4);
+      json.model = t.model;
       return json;
-    } catch (err) { lastErr = err; }
+    } catch (err) {
+      errs.push(t.model + " → " + (err && err.message || err));
+      if (err && err.stop) break;
+    }
   }
-  throw lastErr;
+  throw new Error(errs.join(" / "));
+}
+/* 채점 결과의 정해진 모양 */
+function feedbackSchema() {
+  const str = { type: "string" }, num = { type: "number" }, strs = { type: "array", items: str };
+  const obj = p => ({ type: "object", properties: p, required: Object.keys(p), additionalProperties: false });
+  const crit = obj({ band: num, comment: str });
+  return obj({
+    overall: num, criteria: obj({ TA: crit, CC: crit, LR: crit, GRA: crit }),
+    summary: str, strengths: strs, improvements: strs,
+    corrections: { type: "array", items: obj({ orig: str, fixed: str, why: str }) },
+    vocab: { type: "array", items: obj({ from: str, to: str, note: str }) },
+    tense: str, next: strs
+  });
 }
 function roundBand(x) { return Math.round(x * 2) / 2; }
 
