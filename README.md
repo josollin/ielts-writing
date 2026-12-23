@@ -3,7 +3,7 @@
 | 파일 | 역할 |
 |---|---|
 | `index.html` | 학생용 사이트 (실전 모드 · 연습 모드 · PDF 저장) |
-| `teacher.html` | 선생님 검토실 (AI 초안 수정 · 성적표 이미지 · 카톡 발송 체크) |
+| `teacher.html` | 선생님 검토실 (AI 초안 수정 · 목표 점수별 문장 비교 · 성적표 이미지 · 카톡 발송 체크) |
 | `bank-task1.js` / `bank-task2.js` | 문제 은행 (문제 · 차트 데이터 · 밴드 8 샘플 · 한국어 · 힌트) |
 | `charts.js` | 차트 그리기 (두 페이지 공용) |
 | `Code.gs` | Google Apps Script 서버 (제출 저장 · Claude 채점) |
