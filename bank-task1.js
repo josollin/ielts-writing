@@ -300,6 +300,257 @@
     ["b2","The east–west road has been converted into a pedestrian walkway, and the car park has been replaced by student housing.","동서 방향 도로는 보행자 통로로 바뀌었고, 주차장 자리에는 학생 기숙사가 들어섰다.","has been converted into|has been replaced by"],
     ["b2","In addition, the sports field has been reduced in size to make way for a new sports centre, and a bus stop has been added on Main Road next to the entrance.","또한 운동장은 새 스포츠 센터가 들어설 수 있도록 규모가 줄었고, 입구 옆 Main Road에는 버스 정류장이 새로 생겼다.","has been reduced in size|to make way for|next to the entrance"]
   ]
+},
+
+/* ───────── LINE GRAPH (추가 2026-12-30) ───────── */
+{
+  id: "t1-line-04", type: "line", added: "2026-12-30",
+  prompt: "The graph below shows the amount of water used by three sectors in a country between 1980 and 2020.",
+  charts: [{"kind":"line","title":"Water use by sector (billion cubic metres)","yLabel":"billion m³","yMax":100,"x":["1980","1990","2000","2010","2020"],"series":[{"name":"Agriculture","data":[60,72,80,74,66]},{"name":"Industry","data":[30,36,34,28,22]},{"name":"Households","data":[10,16,22,28,32]}]}],
+  s: [
+    ["i","The line graph illustrates how much water was used by agriculture, industry and households in a country between 1980 and 2020.","이 선 그래프는 1980년부터 2020년까지 한 나라에서 농업, 산업, 가정이 물을 얼마나 사용했는지 보여 준다.","illustrates how much|was used by"],
+    ["o","Overall, agriculture consumed by far the most water throughout the period, although its usage eventually declined, as did that of industry.","전반적으로 농업이 전 기간에 걸쳐 단연 가장 많은 물을 소비했지만, 농업용수 사용량은 결국 감소했고 산업용수도 마찬가지였다.","by far the most|throughout the period|as did that of"],
+    ["o","By contrast, household water use rose continuously and had overtaken industrial use by the end of the period.","반면 가정의 물 사용량은 계속 늘어 기간 말에는 산업용수를 넘어섰다.","By contrast|rose continuously|had overtaken"],
+    ["b1","In 1980, agriculture used 60 billion cubic metres of water, twice as much as industry and six times as much as households.","1980년에 농업은 600억 세제곱미터의 물을 사용했는데, 이는 산업의 두 배, 가정의 여섯 배였다.","twice as much as|six times as much as"],
+    ["b1","Agricultural use then climbed steadily to a peak of 80 billion cubic metres in 2000.","이후 농업용수 사용량은 꾸준히 올라 2000년에 800억 세제곱미터로 정점에 이르렀다.","climbed steadily to|a peak of"],
+    ["b1","After that, the figure fell gradually to 66 billion cubic metres in 2020, which was still higher than the 1980 level.","그 후 이 수치는 점차 떨어져 2020년에 660억 세제곱미터가 되었지만, 여전히 1980년 수준보다는 높았다.","fell gradually to|still higher than"],
+    ["b2","Industrial water use followed a similar pattern, rising from 30 to 36 billion cubic metres in the first decade before dropping to 22 billion by 2020.","산업용수 사용량도 비슷한 양상을 보여, 첫 10년 동안 300억에서 360억 세제곱미터로 늘었다가 2020년에는 220억으로 떨어졌다.","followed a similar pattern|before dropping to"],
+    ["b2","Household consumption, on the other hand, more than tripled over the four decades, from 10 to 32 billion cubic metres.","반면 가정의 소비량은 40년 동안 100억에서 320억 세제곱미터로 세 배 넘게 늘었다.","on the other hand|more than tripled"],
+    ["b2","The two figures were identical in 2010, at 28 billion cubic metres, after which households used more water than industry.","두 수치는 2010년에 280억 세제곱미터로 같았고, 그 이후로는 가정이 산업보다 더 많은 물을 사용했다.","were identical|after which"]
+  ]
+},
+
+{
+  id: "t1-line-05", type: "line", added: "2026-12-30",
+  prompt: "The graph below shows the percentage of adults in a country who read books in three different formats from 2010 to 2025.",
+  charts: [{"kind":"line","title":"Adults who read at least one book a year, by format (%)","yLabel":"% of adults","yMax":80,"x":["2010","2013","2016","2019","2022","2025"],"series":[{"name":"Printed books","data":[72,68,64,62,56,52]},{"name":"E-books","data":[8,20,28,25,27,30]},{"name":"Audiobooks","data":[6,8,11,18,26,34]}]}],
+  s: [
+    ["i","The line graph compares the proportion of adults in a country who read printed books, e-books and audiobooks between 2010 and 2025.","이 선 그래프는 2010년부터 2025년까지 한 나라에서 종이책, 전자책, 오디오북을 읽은 성인의 비율을 비교한다.","compares the proportion of|between 2010 and 2025"],
+    ["o","Overall, printed books remained the most popular format throughout the period, despite a steady fall in their readership.","전반적으로 종이책은 독자가 꾸준히 줄었는데도 전 기간에 걸쳐 가장 인기 있는 형식으로 남았다.","remained the most popular|despite a steady fall in"],
+    ["o","Both digital formats gained ground, with audiobooks showing the greatest increase.","두 디지털 형식은 모두 입지를 넓혔으며, 그중 오디오북이 가장 큰 증가세를 보였다.","gained ground|showing the greatest increase"],
+    ["b1","In 2010, almost three quarters of adults (72%) read printed books, whereas fewer than one in ten used either of the other two formats.","2010년에는 성인의 거의 4분의 3(72%)이 종이책을 읽은 반면, 나머지 두 형식은 각각 이용자가 열 명 중 한 명도 되지 않았다.","almost three quarters of|fewer than one in ten"],
+    ["b1","The figure for printed books then declined in every period shown, falling to 62% in 2019 and 52% in 2025.","이후 종이책의 수치는 제시된 모든 기간에 줄어 2019년에는 62%, 2025년에는 52%로 떨어졌다.","declined in every period shown|falling to"],
+    ["b2","The proportion of people reading e-books grew rapidly from 8% to 28% between 2010 and 2016.","전자책을 읽는 사람의 비율은 2010년에서 2016년 사이에 8%에서 28%로 빠르게 늘었다.","The proportion of|grew rapidly from"],
+    ["b2","However, it dipped to 25% in 2019 and recovered only slightly to reach 30% at the end of the period.","그러나 2019년에 25%로 잠시 떨어졌고, 이후 조금만 회복해 기간 말에 30%에 이르렀다.","dipped to|recovered only slightly"],
+    ["b2","Audiobooks, by comparison, were slow to become popular, with only 11% of adults listening to them in 2016.","이에 비해 오디오북은 인기를 얻는 속도가 느려, 2016년에 오디오북을 듣는 성인은 11%에 불과했다.","by comparison|were slow to become"],
+    ["b2","Their use then more than tripled to 34% by 2025, which meant that they had moved ahead of e-books.","이후 이용률이 세 배 넘게 늘어 2025년에 34%가 되었고, 그 결과 오디오북은 전자책을 앞질렀다.","more than tripled to|had moved ahead of"]
+  ]
+},
+
+/* ───────── BAR CHART (추가 2026-12-30) ───────── */
+{
+  id: "t1-bar-03", type: "bar", added: "2026-12-30",
+  prompt: "The chart below shows the average number of hours per week that men and women in a country spent on five household tasks in 2025.",
+  charts: [{"kind":"bar","title":"Time spent on household tasks, 2025 (hours per week)","yLabel":"hours per week","yMax":10,"x":["Childcare","Cooking","Cleaning","Laundry","Repairs & garden"],"series":[{"name":"Women","data":[9,6,5,3,1.5]},{"name":"Men","data":[6,3,2.5,1,4]}]}],
+  s: [
+    ["i","The bar chart compares the average amount of time that men and women in a country devoted to five types of housework each week in 2025.","이 막대 그래프는 2025년에 한 나라의 남성과 여성이 다섯 가지 집안일에 매주 평균 얼마의 시간을 들였는지 비교한다.","compares the average amount of time|devoted to"],
+    ["o","Overall, women spent considerably more time than men on every task except repairs and gardening.","전반적으로 여성은 수리와 정원 일을 제외한 모든 일에 남성보다 훨씬 더 많은 시간을 썼다.","considerably more time than|except"],
+    ["o","It is also noticeable that childcare was the most time-consuming activity for both sexes.","또한 두 성별 모두에게 육아가 시간이 가장 많이 드는 활동이었다는 점도 눈에 띈다.","It is also noticeable that|the most time-consuming activity"],
+    ["b1","Women looked after children for an average of nine hours a week, compared with six hours for men.","여성은 일주일에 평균 9시간 아이를 돌본 반면, 남성은 6시간이었다.","for an average of|compared with"],
+    ["b1","The gap was proportionally wider for cooking and cleaning, on which women spent six and five hours respectively, exactly double the figures for men.","요리와 청소에서는 비율상 격차가 더 컸는데, 여성은 각각 6시간과 5시간을 써서 남성 수치의 정확히 두 배였다.","proportionally wider|respectively|exactly double"],
+    ["b1","The most striking difference, however, was in laundry, which took up three hours of women's time but only one hour of men's.","그러나 가장 두드러진 차이는 빨래에서 나타났는데, 여성은 여기에 3시간을 썼지만 남성은 1시간만 썼다.","The most striking difference|took up"],
+    ["b2","Repairs and gardening were the only tasks for which the pattern was reversed.","수리와 정원 일은 이 양상이 뒤바뀐 유일한 일이었다.","the only tasks for which|was reversed"],
+    ["b2","Men spent four hours a week on these jobs, while women spent just an hour and a half.","남성은 이런 일에 일주일에 4시간을 쓴 반면, 여성은 1시간 반만 썼다.","while|just an hour and a half"],
+    ["b2","When all five categories are combined, women did 24.5 hours of housework per week, eight hours more than men.","다섯 항목을 모두 합하면 여성은 일주일에 24.5시간 집안일을 했으며, 이는 남성보다 8시간 많은 것이었다.","When all five categories are combined|eight hours more than"]
+  ]
+},
+
+{
+  id: "t1-bar-04", type: "bar", added: "2026-12-30",
+  prompt: "The bar chart below shows the percentage of employees in five industries who worked from home at least one day a week in 2019, 2022 and 2025.",
+  charts: [{"kind":"bar","title":"Employees working from home at least one day a week (%)","yLabel":"% of employees","yMax":100,"x":["IT","Finance","Education","Healthcare","Retail"],"series":[{"name":"2019","data":[25,12,8,5,4]},{"name":"2022","data":[80,65,35,15,10]},{"name":"2025","data":[72,58,20,12,9]}]}],
+  s: [
+    ["i","The bar chart shows what proportion of employees in five different industries worked from home for at least one day a week in three separate years.","이 막대 그래프는 세 개의 다른 연도에 다섯 업종의 직원 중 어느 정도가 일주일에 하루 이상 재택근무를 했는지 보여 준다.","what proportion of|at least one day a week"],
+    ["o","Overall, home working increased sharply in all five sectors between 2019 and 2022, before becoming slightly less common in 2025.","전반적으로 재택근무는 2019년에서 2022년 사이 다섯 업종 모두에서 급격히 늘었다가, 2025년에는 조금 덜 흔해졌다.","increased sharply|before becoming"],
+    ["o","IT and finance had the highest figures in every year, while retail had the lowest.","IT와 금융은 매해 가장 높은 수치를 기록한 반면, 소매업은 가장 낮은 수치를 기록했다.","had the highest figures|while"],
+    ["b1","In 2019, a quarter of IT staff worked from home, which was roughly twice the proportion in finance (12%).","2019년에는 IT 직원의 4분의 1이 재택근무를 했는데, 이는 금융업 비율(12%)의 약 두 배였다.","a quarter of|roughly twice the proportion"],
+    ["b1","Three years later, these figures had soared to 80% and 65% respectively.","3년 뒤 이 수치는 각각 80%와 65%로 치솟았다.","had soared to|respectively"],
+    ["b1","Although both fell by 2025, more than half of the employees in each sector still worked remotely for part of the week.","2025년에는 둘 다 떨어졌지만, 각 업종 직원의 절반 이상은 여전히 일주일 중 일부를 원격으로 일했다.","Although|more than half of|worked remotely"],
+    ["b2","In education, the proportion rose from 8% to 35% in 2022, but it then experienced the largest drop of any industry, to 20%.","교육 분야에서는 비율이 8%에서 2022년 35%로 올랐지만, 이후 모든 업종 가운데 가장 크게 떨어져 20%가 되었다.","experienced the largest drop of any"],
+    ["b2","Working from home was far less common in healthcare and retail, where the figures never exceeded 15% and 10% respectively.","의료와 소매업에서는 재택근무가 훨씬 덜 흔했으며, 수치가 각각 15%와 10%를 넘은 적이 없었다.","far less common|never exceeded"],
+    ["b2","Even so, by 2025 both sectors had more than double the share of home workers recorded in 2019.","그렇더라도 2025년에 두 업종의 재택근무자 비율은 2019년에 기록된 비율의 두 배가 넘었다.","Even so|more than double the share of"]
+  ]
+},
+
+/* ───────── PIE CHART (추가 2026-12-30) ───────── */
+{
+  id: "t1-pie-03", type: "pie", added: "2026-12-30",
+  prompt: "The pie charts below show the main reasons people gave for moving to and moving away from a city in 2025.",
+  charts: [{"kind":"pie","title":"Reasons for moving to the city","labels":["Work","Study","Housing costs","Family","Other"],"data":[42,28,4,18,8]},{"kind":"pie","title":"Reasons for leaving the city","labels":["Work","Study","Housing costs","Family","Other"],"data":[20,6,38,24,12]}],
+  s: [
+    ["i","The two pie charts compare the main reasons why people moved to a particular city and why others left it in 2025.","이 두 원 그래프는 2025년에 사람들이 한 도시로 이사한 주된 이유와 다른 사람들이 그 도시를 떠난 주된 이유를 비교한다.","compare the main reasons why|a particular city"],
+    ["o","Overall, people were attracted to the city mainly by employment and education, whereas the cost of housing was the most common reason for leaving.","전반적으로 사람들은 주로 일자리와 교육 때문에 그 도시에 끌린 반면, 떠나는 가장 흔한 이유는 주거비였다.","were attracted to|whereas|the most common reason for"],
+    ["b1","Work was the leading motive among new arrivals, accounting for 42% of the total.","새로 온 사람들 사이에서는 일이 가장 큰 동기로, 전체의 42%를 차지했다.","the leading motive among|accounting for"],
+    ["b1","Study came second at 28%, which means that these two factors together explained 70% of all moves to the city.","학업이 28%로 2위였고, 이는 이 두 요인이 합쳐서 그 도시로 온 전체 이사의 70%를 설명한다는 뜻이다.","came second at|these two factors together"],
+    ["b1","A further 18% of newcomers relocated for family reasons, but only 4% did so because of housing costs.","새로 온 사람 중 18%는 가족 문제로 옮겨 왔지만, 주거비 때문에 온 사람은 4%에 불과했다.","A further|relocated for|did so because of"],
+    ["b2","The picture was very different for those who moved away.","떠난 사람들의 경우에는 상황이 매우 달랐다.","The picture was very different for"],
+    ["b2","Housing costs were cited by 38% of this group, a figure more than nine times higher than that for new residents.","이 집단의 38%가 주거비를 이유로 꼽았는데, 이는 새 주민의 수치보다 아홉 배 이상 높은 것이었다.","were cited by|more than nine times higher than"],
+    ["b2","Family was the second most important factor, at just under a quarter (24%), while one in five people left for work.","가족은 4분의 1에 조금 못 미치는 비율(24%)로 두 번째로 중요한 요인이었고, 다섯 명 중 한 명은 일 때문에 떠났다.","the second most important factor|just under a quarter|one in five"],
+    ["b2","Study, by contrast, played only a minor role, as it was mentioned by just 6% of leavers.","반면 학업은 작은 역할만 했는데, 떠난 사람 중 6%만이 이를 언급했다.","played only a minor role|was mentioned by"]
+  ]
+},
+
+{
+  id: "t1-pie-04", type: "pie", added: "2026-12-30",
+  prompt: "The pie charts below show how land was used in a region in 1975 and 2025.",
+  charts: [{"kind":"pie","title":"1975","labels":["Farmland","Forest","Urban areas","Water","Other"],"data":[52,30,10,5,3]},{"kind":"pie","title":"2025","labels":["Farmland","Forest","Urban areas","Water","Other"],"data":[38,24,26,5,7]}],
+  s: [
+    ["i","The pie charts illustrate how the land in a region was divided between different uses in 1975 and 2025.","이 원 그래프들은 1975년과 2025년에 한 지역의 토지가 여러 용도로 어떻게 나뉘어 있었는지 보여 준다.","was divided between"],
+    ["o","Overall, farmland took up the largest share of the region in both years, but its dominance weakened considerably.","전반적으로 두 해 모두 농지가 이 지역에서 가장 큰 비중을 차지했지만, 그 우세는 상당히 약해졌다.","took up the largest share of|its dominance weakened"],
+    ["o","The most significant change was the expansion of urban areas, while the proportion of forest declined.","가장 중요한 변화는 도시 지역의 확장이었고, 숲의 비율은 줄었다.","The most significant change was|the expansion of"],
+    ["b1","In 1975, just over half of the land (52%) was used for farming, and a further 30% was covered by forest.","1975년에는 토지의 절반이 조금 넘는 면적(52%)이 농업에 쓰였고, 30%는 숲으로 덮여 있었다.","just over half of|was covered by"],
+    ["b1","Fifty years later, farmland had shrunk to 38% of the total area, a fall of 14 percentage points.","50년 뒤 농지는 전체 면적의 38%로 줄어 14%포인트 감소했다.","had shrunk to|a fall of 14 percentage points"],
+    ["b1","The share of forest also decreased, although less dramatically, to 24%.","숲의 비중도 비록 덜 급격하기는 했지만 24%로 줄었다.","although less dramatically"],
+    ["b2","Towns and cities, on the other hand, occupied only a tenth of the region in 1975.","반면 도시와 마을은 1975년에 이 지역의 10분의 1만을 차지했다.","on the other hand|only a tenth of"],
+    ["b2","By 2025, this figure had increased more than two and a half times to 26%, which meant that urban areas covered more land than forest.","2025년에는 이 수치가 두 배 반 넘게 늘어 26%가 되었고, 그 결과 도시 지역이 숲보다 더 넓은 땅을 차지했다.","more than two and a half times|covered more land than"],
+    ["b2","Land used for other purposes also rose, from 3% to 7%, whereas the proportion of water remained unchanged at 5%.","기타 용도로 쓰인 토지도 3%에서 7%로 늘었지만, 수역의 비율은 5%로 변함이 없었다.","used for other purposes|remained unchanged at"]
+  ]
+},
+
+/* ───────── TABLE (추가 2026-12-30) ───────── */
+{
+  id: "t1-table-04", type: "table", added: "2026-12-30",
+  prompt: "The table below shows the number of students taking four subjects at universities in a country, and the percentage of them who were women, in 2005 and 2025.",
+  charts: [{"kind":"table","title":"University students by subject, 2005 and 2025","head":["Subject","Students 2005 (thousands)","Students 2025 (thousands)","Women 2005","Women 2025"],"rows":[["Business","85","92","48%","51%"],["Engineering","48","74","14%","26%"],["Languages","40","25","70%","72%"],["Medicine","22","36","46%","58%"]]}],
+  s: [
+    ["i","The table gives information about how many students were enrolled on four university courses in a country in 2005 and 2025, and what proportion of them were female.","이 표는 2005년과 2025년에 한 나라의 네 가지 대학 전공에 학생이 몇 명 등록했는지, 그중 여성의 비율은 얼마였는지에 관한 정보를 제공한다.","gives information about|were enrolled on"],
+    ["o","Overall, student numbers rose in every subject except languages, and business was the most popular choice in both years.","전반적으로 언어를 제외한 모든 전공에서 학생 수가 늘었고, 두 해 모두 경영학이 가장 인기 있는 선택이었다.","in every subject except|the most popular choice"],
+    ["o","The percentage of women increased in all four fields.","여성의 비율은 네 분야 모두에서 늘었다.","in all four fields"],
+    ["b1","In 2005, 85,000 students were studying business, and this number grew modestly to 92,000 in 2025.","2005년에는 8만 5천 명이 경영학을 공부했고, 이 숫자는 2025년에 9만 2천 명으로 소폭 늘었다.","grew modestly to"],
+    ["b1","Engineering and medicine expanded much faster, rising by over 50% to 74,000 and 36,000 students respectively.","공학과 의학은 훨씬 더 빠르게 성장해, 50% 넘게 늘어 각각 7만 4천 명과 3만 6천 명이 되었다.","expanded much faster|rising by over 50% to"],
+    ["b1","Languages, in contrast, lost 15,000 students over the same period, falling from 40,000 to 25,000.","반면 언어 전공은 같은 기간 학생이 1만 5천 명 줄어 4만 명에서 2만 5천 명으로 떨어졌다.","in contrast|over the same period"],
+    ["b2","As for gender, women made up the vast majority of language students in both years, at 70% and 72%.","성별을 보면, 두 해 모두 여성이 언어 전공 학생의 대다수를 차지해 70%와 72%였다.","As for|made up the vast majority of"],
+    ["b2","The proportion of women in medicine climbed from 46% to 58%, and in business they also became a narrow majority (51%).","의학에서 여성의 비율은 46%에서 58%로 올랐고, 경영학에서도 여성이 근소한 과반(51%)이 되었다.","climbed from|a narrow majority"],
+    ["b2","Although the figure for engineering almost doubled, only about a quarter of its students were women in 2025.","공학의 수치는 거의 두 배가 되었지만, 2025년에 공학 전공 학생 중 여성은 약 4분의 1에 불과했다.","almost doubled|only about a quarter of"]
+  ]
+},
+
+{
+  id: "t1-table-05", type: "table", added: "2026-12-30",
+  prompt: "The table below shows the average amount of five types of food eaten per person per year in a country in 1985, 2005 and 2025.",
+  charts: [{"kind":"table","title":"Average food consumption per person (kg per year)","head":["Food","1985","2005","2025"],"rows":[["Vegetables","78","84","95"],["Sugar","40","34","24"],["Red meat","32","27","19"],["Poultry","14","24","33"],["Fish","12","15","16"]]}],
+  s: [
+    ["i","The table shows how much of five kinds of food the average person in a country consumed each year in 1985, 2005 and 2025.","이 표는 1985년, 2005년, 2025년에 한 나라의 평균적인 사람이 다섯 종류의 음식을 매년 얼마나 먹었는지 보여 준다.","how much of|the average person"],
+    ["o","Overall, people ate more vegetables, poultry and fish over the period, but less sugar and red meat.","전반적으로 이 기간에 사람들은 채소, 가금류, 생선을 더 많이 먹고 설탕과 붉은 고기는 덜 먹게 되었다.","over the period|but less"],
+    ["o","Vegetables were consumed in the largest quantities in all three years.","세 해 모두 채소가 가장 많이 소비되었다.","in the largest quantities"],
+    ["b1","In 1985, each person ate an average of 78 kilograms of vegetables, and this amount rose to 95 kilograms in 2025.","1985년에는 한 사람이 평균 78킬로그램의 채소를 먹었고, 이 양은 2025년에 95킬로그램으로 늘었다.","an average of|this amount rose to"],
+    ["b1","The consumption of poultry grew even more dramatically, more than doubling from 14 to 33 kilograms.","가금류 소비는 훨씬 더 급격하게 늘어 14킬로그램에서 33킬로그램으로 두 배 넘게 증가했다.","grew even more dramatically|more than doubling"],
+    ["b1","Fish also became slightly more popular, although it was still the least eaten food in 2025, at only 16 kilograms per person.","생선도 조금 더 인기를 얻었지만, 2025년에도 1인당 16킬로그램에 그쳐 여전히 가장 적게 먹는 음식이었다.","slightly more popular|the least eaten food"],
+    ["b2","The opposite trend can be seen in the figures for sugar, which fell from 40 kilograms in 1985 to 24 kilograms four decades later.","설탕 수치에서는 반대되는 추세를 볼 수 있는데, 1985년 40킬로그램에서 40년 뒤 24킬로그램으로 떨어졌다.","The opposite trend can be seen in|four decades later"],
+    ["b2","Red meat consumption dropped by a similar proportion, from 32 to 19 kilograms.","붉은 고기 소비도 비슷한 비율로 줄어 32킬로그램에서 19킬로그램이 되었다.","dropped by a similar proportion"],
+    ["b2","As a result, while red meat had been far more common than poultry in 1985, the reverse was true by 2025.","그 결과 1985년에는 붉은 고기가 가금류보다 훨씬 흔했지만, 2025년에는 그 반대가 되었다.","As a result|far more common than|the reverse was true"]
+  ]
+},
+
+/* ───────── PROCESS (추가 2026-12-30) ───────── */
+{
+  id: "t1-process-04", type: "process", added: "2026-12-30",
+  prompt: "The diagram below shows how olive oil is produced.",
+  charts: [{"kind":"process","title":"How olive oil is produced","cycle":false,"steps":[{"t":"Harvesting","d":"Olives are shaken from trees into nets"},{"t":"Washing","d":"Leaves removed; olives washed in water"},{"t":"Crushing","d":"Whole olives crushed into a thick paste"},{"t":"Mixing","d":"Paste stirred slowly for 30 minutes"},{"t":"Separation","d":"Spinning machine separates oil from water and solids"},{"t":"Bottling","d":"Oil filtered, then put into dark glass bottles"}]}],
+  s: [
+    ["i","The diagram illustrates the process by which olives are turned into bottled olive oil.","이 도표는 올리브가 병에 담긴 올리브유로 바뀌는 과정을 보여 준다.","the process by which|are turned into"],
+    ["o","Overall, there are six main stages in the process, starting with the harvesting of the olives and finishing with the bottling of the oil.","전반적으로 이 과정에는 여섯 개의 주요 단계가 있으며, 올리브 수확으로 시작해 기름을 병에 담는 것으로 끝난다.","there are six main stages|starting with ... and finishing with"],
+    ["o","The production is largely mechanical, as the fruit is crushed, stirred and spun in order to extract the oil.","생산은 대체로 기계적인 방식으로 이루어지는데, 기름을 추출하기 위해 열매를 으깨고 젓고 회전시킨다.","largely mechanical|in order to extract"],
+    ["b1","At the first stage, ripe olives are shaken from the trees and collected in nets.","첫 단계에서는 익은 올리브를 나무에서 흔들어 떨어뜨려 그물에 모은다.","At the first stage|are shaken from|collected in"],
+    ["b1","Once the leaves have been removed, the olives are washed in water.","잎을 제거하고 나면 올리브를 물에 씻는다.","Once|have been removed"],
+    ["b1","The clean fruit is then crushed whole, which produces a thick paste.","깨끗해진 열매는 그다음 통째로 으깨지며, 이때 걸쭉한 반죽이 만들어진다.","is then crushed whole|which produces"],
+    ["b2","Following this, the paste is stirred slowly for half an hour before it is transferred to a spinning machine.","이어서 반죽을 30분 동안 천천히 저은 뒤 회전 기계로 옮긴다.","Following this|is stirred slowly|before it is transferred to"],
+    ["b2","As the machine rotates, the oil is separated from the water and the solid parts of the olives.","기계가 회전하면서 기름이 물과 올리브의 고형 부분에서 분리된다.","As the machine rotates|is separated from"],
+    ["b2","The next step is filtering, during which any tiny pieces of fruit that are left in the oil are taken out.","다음 단계는 여과로, 이때 기름에 남아 있는 아주 작은 열매 조각을 걸러 낸다.","The next step is|during which|are taken out"],
+    ["b2","Finally, the finished oil is poured into dark glass bottles, after which it is ready to be sold.","마지막으로 완성된 기름을 어두운 색 유리병에 부으면 판매할 준비가 끝난다.","is poured into|after which|ready to be sold"]
+  ]
+},
+
+{
+  id: "t1-process-05", type: "process", added: "2026-12-30",
+  prompt: "The diagram below shows the life cycle of the sea turtle.",
+  charts: [{"kind":"process","title":"The life cycle of the sea turtle","cycle":true,"steps":[{"t":"Nesting","d":"Female lays about 100 eggs in a hole on a beach"},{"t":"Hatching","d":"Eggs hatch after about 60 days"},{"t":"Reaching sea","d":"Baby turtles crawl to the water at night"},{"t":"Growing","d":"Young turtles spend years in the open ocean"},{"t":"Maturing","d":"Move to coastal waters; adult at 20–30 years"},{"t":"Breeding","d":"Adults return to the area of their birth to mate"}]}],
+  s: [
+    ["i","The diagram illustrates the different stages in the life of a sea turtle, from egg to adult.","이 도표는 알에서 성체에 이르기까지 바다거북의 일생에 있는 여러 단계를 보여 준다.","the different stages in|from egg to adult"],
+    ["o","Overall, the life cycle consists of six stages, and it takes between 20 and 30 years for a turtle to become an adult.","전반적으로 이 생활 주기는 6단계로 이루어지며, 거북이 성체가 되는 데는 20~30년이 걸린다.","consists of six stages|it takes ... for a turtle to become"],
+    ["o","Although turtles spend most of their lives in the sea, the cycle both begins and ends near the beach.","거북은 일생의 대부분을 바다에서 보내지만, 이 주기는 해변 근처에서 시작되고 끝난다.","Although|spend most of their lives|both begins and ends"],
+    ["b1","The cycle begins when a female turtle digs a hole on a beach and lays approximately 100 eggs in it.","이 주기는 암컷 거북이 해변에 구멍을 파고 그 안에 알을 약 100개 낳으면서 시작된다.","The cycle begins when|lays approximately"],
+    ["b1","About 60 days later, the eggs hatch and the baby turtles emerge.","약 60일 뒤 알이 부화하고 새끼 거북이 나온다.","the eggs hatch|emerge"],
+    ["b1","They then crawl across the sand to the water, a journey which takes place at night.","그런 다음 새끼들은 모래를 가로질러 물까지 기어가는데, 이 여정은 밤에 이루어진다.","crawl across the sand|which takes place at night"],
+    ["b2","Having reached the sea, the young turtles spend a number of years growing in the open ocean.","바다에 도착한 어린 거북은 먼바다에서 몇 년 동안 자란다.","Having reached the sea|a number of years"],
+    ["b2","They later move to shallower waters near the coast, where they eventually reach maturity.","이후 해안 근처의 더 얕은 바다로 옮겨 가고, 그곳에서 마침내 성체가 된다.","shallower waters near the coast|reach maturity"],
+    ["b2","When they are ready to breed, the adults travel back to the area where they were born in order to mate.","번식할 준비가 되면 성체는 짝짓기를 하기 위해 자신이 태어난 지역으로 돌아간다.","ready to breed|travel back to|in order to mate"],
+    ["b2","The females then come ashore to lay their own eggs, and the whole cycle is repeated.","그런 다음 암컷이 해변으로 올라와 자신의 알을 낳고, 전체 주기가 되풀이된다.","come ashore|the whole cycle is repeated"]
+  ]
+},
+
+/* ───────── MAP (추가 2026-12-30) ───────── */
+{
+  id: "t1-map-04", type: "map", added: "2026-12-30",
+  prompt: "The maps below show a riverside area of a city in 1990 and today.",
+  charts: [{"kind":"map","title":"1990","items":[{"x":0,"y":0,"w":400,"h":45,"c":"water","label":"River"},{"x":30,"y":72,"w":130,"h":68,"c":"bld","label":"Factory"},{"x":185,"y":72,"w":100,"h":68,"c":"bld","label":"Warehouses"},{"x":308,"y":72,"w":78,"h":68,"c":"sand","label":"Empty Land"},{"x":0,"y":156,"w":400,"h":20,"c":"road","label":"River Road"},{"x":30,"y":195,"w":150,"h":65,"c":"bld","label":"Houses"},{"x":220,"y":195,"w":150,"h":65,"c":"car","label":"Lorry Park"}]},{"kind":"map","title":"Today","items":[{"x":0,"y":0,"w":400,"h":45,"c":"water","label":"River"},{"x":0,"y":47,"w":400,"h":15,"c":"ped","label":"Riverside Path","lx":80,"ly":58},{"x":225,"y":0,"w":20,"h":47,"c":"new","label":"Footbridge","lx":283,"ly":27},{"x":30,"y":72,"w":130,"h":68,"c":"new","label":"Apartments"},{"x":185,"y":72,"w":100,"h":68,"c":"new","label":"Arts Centre"},{"x":308,"y":72,"w":78,"h":68,"c":"park","label":"Park"},{"x":0,"y":156,"w":400,"h":20,"c":"road","label":"River Road"},{"x":30,"y":195,"w":150,"h":65,"c":"bld","label":"Houses"},{"x":220,"y":195,"w":150,"h":65,"c":"new","label":"Shopping Centre"}]}],
+  s: [
+    ["i","The maps show how a riverside area of a city has changed since 1990.","이 지도들은 1990년 이후 한 도시의 강변 지역이 어떻게 바뀌었는지 보여 준다.","has changed since"],
+    ["o","Overall, the area has been completely transformed from an industrial zone into a place for living, shopping and leisure.","전반적으로 이 지역은 공업 지대에서 주거, 쇼핑, 여가를 위한 곳으로 완전히 탈바꿈했다.","has been completely transformed from ... into"],
+    ["o","It has also become much easier for people to reach and enjoy the river on foot.","사람들이 걸어서 강에 가고 강을 즐기기도 훨씬 쉬워졌다.","much easier for people to|on foot"],
+    ["b1","In 1990, the land between the river in the north and River Road was mainly industrial.","1990년에 북쪽의 강과 River Road 사이의 땅은 주로 공업용이었다.","the land between|mainly industrial"],
+    ["b1","There was a large factory in the west, with some warehouses next to it and an area of empty land to the east.","서쪽에는 큰 공장이 있었고, 그 옆에는 창고들이, 동쪽에는 빈 땅이 있었다.","There was|next to it|to the east"],
+    ["b1","On the southern side of the road, houses stood opposite the factory, and there was a lorry park to the east of them.","도로 남쪽에는 공장 맞은편에 주택들이 있었고, 그 동쪽에는 화물차 주차장이 있었다.","On the southern side of|stood opposite"],
+    ["b2","Today, the factory has been replaced by apartments, while an arts centre now stands on the site of the former warehouses.","현재 공장은 아파트로 대체되었고, 예전 창고 자리에는 이제 아트 센터가 서 있다.","has been replaced by|on the site of the former"],
+    ["b2","The empty land has been turned into a park, and the lorry park has given way to a shopping centre.","빈 땅은 공원으로 바뀌었고, 화물차 주차장은 쇼핑센터에 자리를 내주었다.","has been turned into|has given way to"],
+    ["b2","In addition, a path has been built along the river, and a new footbridge allows people to cross it.","또한 강을 따라 산책로가 만들어졌고, 새 보행자 다리 덕분에 사람들이 강을 건널 수 있다.","has been built along|allows people to cross"],
+    ["b2","The only features that have not changed are the houses and River Road.","바뀌지 않은 것은 주택들과 River Road뿐이다.","The only features that have not changed"]
+  ]
+},
+
+{
+  id: "t1-map-05", type: "map", added: "2026-12-30",
+  prompt: "The maps below show a school site now and how it will look in 2030.",
+  charts: [{"kind":"map","title":"Now","items":[{"x":0,"y":250,"w":400,"h":30,"c":"road","label":"School Lane"},{"x":40,"y":30,"w":150,"h":70,"c":"bld","label":"Classrooms"},{"x":205,"y":30,"w":70,"h":70,"c":"bld","label":"Library"},{"x":290,"y":42,"w":85,"h":58,"c":"park","label":"Garden"},{"x":40,"y":125,"w":150,"h":105,"c":"ped","label":"Playground"},{"x":225,"y":125,"w":150,"h":105,"c":"park","label":"Sports Field"}]},{"kind":"map","title":"2030","items":[{"x":0,"y":250,"w":400,"h":30,"c":"road","label":"School Lane"},{"x":40,"y":30,"w":150,"h":70,"c":"bld","label":"Classrooms"},{"x":205,"y":42,"w":170,"h":58,"c":"new","label":"Learning Centre"},{"x":40,"y":125,"w":150,"h":50,"c":"ped","label":"Playground"},{"x":40,"y":183,"w":150,"h":47,"c":"new","label":"Canteen"},{"x":198,"y":104,"w":20,"h":146,"c":"new","label":"Footpath"},{"x":225,"y":125,"w":150,"h":50,"c":"park","label":"Sports Field"},{"x":225,"y":183,"w":150,"h":47,"c":"new","label":"Car Park"}]}],
+  s: [
+    ["i","The maps illustrate the current layout of a school site and the changes that are planned by 2030.","이 지도들은 한 학교 부지의 현재 배치와 2030년까지 계획된 변화를 보여 준다.","the current layout of|are planned by"],
+    ["o","Overall, the school will gain several new facilities, but this will be achieved at the expense of outdoor space.","전반적으로 학교에는 새로운 시설이 여러 개 생기겠지만, 이는 야외 공간을 희생해서 이루어질 것이다.","will gain|at the expense of"],
+    ["b1","At present, the school buildings are located in the northern part of the site.","현재 학교 건물들은 부지 북쪽에 자리 잡고 있다.","At present|are located in"],
+    ["b1","The classrooms are in the north-west, with a library beside them and a garden in the north-east corner.","교실은 북서쪽에 있고, 그 옆에 도서관이, 북동쪽 모퉁이에 정원이 있다.","beside them|in the north-east corner"],
+    ["b1","The southern half is used entirely for outdoor activities, as it contains a large playground on the left and a sports field of the same size on the right.","남쪽 절반은 전부 야외 활동에 쓰이는데, 왼쪽에는 넓은 놀이터가, 오른쪽에는 같은 크기의 운동장이 있다.","is used entirely for|of the same size"],
+    ["b2","By 2030, the library and the garden will have been removed to make room for a large learning centre.","2030년까지 도서관과 정원이 없어지고 그 자리에 큰 학습 센터가 들어설 것이다.","will have been removed|to make room for"],
+    ["b2","The playground will be reduced to about half its present size, and a canteen will be built to the south of it.","놀이터는 현재 크기의 절반 정도로 줄어들고, 그 남쪽에 구내식당이 지어질 것이다.","will be reduced to|will be built to the south of"],
+    ["b2","Similarly, part of the sports field will be converted into a car park next to School Lane.","마찬가지로 운동장의 일부는 School Lane 옆의 주차장으로 바뀔 것이다.","Similarly|will be converted into"],
+    ["b2","A new footpath will also run through the centre of the site, connecting the road with the school buildings.","또한 새 보행로가 부지 한가운데를 지나며 도로와 학교 건물들을 이어 줄 것이다.","will also run through|connecting ... with"],
+    ["b2","The classrooms are the only part of the school that will stay exactly the same.","교실은 학교에서 지금 모습 그대로 남게 될 유일한 부분이다.","the only part of|will stay exactly the same"]
+  ]
+},
+
+/* ───────── MIXED (추가 2026-12-30) ───────── */
+{
+  id: "t1-mixed-03", type: "mixed", added: "2026-12-30",
+  prompt: "The line graph below shows the number of people who visited a national park between 2005 and 2025, and the bar chart shows how visitors travelled there in 2025.",
+  charts: [{"kind":"line","title":"Visitors to the national park (thousands)","yLabel":"thousands","yMax":300,"x":["2005","2010","2015","2020","2025"],"series":[{"name":"Visitors","data":[120,150,210,90,260]}]},{"kind":"bar","title":"How visitors travelled to the park, 2025 (%)","yLabel":"% of visitors","yMax":60,"x":["Car","Bus","Train","Bicycle"],"series":[{"name":"Visitors","data":[58,22,12,8]}]}],
+  s: [
+    ["i","The line graph gives information about visitor numbers at a national park from 2005 to 2025, while the bar chart shows the means of transport that visitors used to get there in 2025.","선 그래프는 2005년부터 2025년까지 한 국립공원의 방문객 수에 관한 정보를 제공하고, 막대 그래프는 2025년에 방문객이 그곳에 갈 때 이용한 교통수단을 보여 준다.","visitor numbers at|the means of transport|to get there"],
+    ["o","Overall, the park became much more popular over the 20-year period, despite a sudden fall in 2020.","전반적으로 이 공원은 2020년에 갑작스러운 감소가 있었는데도 20년 동안 훨씬 더 인기를 얻었다.","became much more popular|despite a sudden fall"],
+    ["o","It is also clear that most people drove there in the final year.","또한 마지막 해에는 대부분의 사람이 차를 몰고 그곳에 갔다는 점도 분명하다.","It is also clear that|in the final year"],
+    ["b1","In 2005, the park received 120,000 visitors, and this figure rose steadily to 150,000 in 2010.","2005년에 이 공원에는 12만 명이 방문했고, 이 수치는 2010년에 15만 명으로 꾸준히 늘었다.","received|rose steadily to"],
+    ["b1","Growth was faster over the next five years, with the number reaching 210,000 in 2015.","이후 5년 동안은 증가 속도가 더 빨라져 2015년에는 그 수가 21만 명에 이르렀다.","Growth was faster|with the number reaching"],
+    ["b1","By 2020, however, it had plunged to just 90,000, the lowest point on the graph.","그러나 2020년에는 불과 9만 명으로 급감했는데, 이는 그래프에서 가장 낮은 지점이었다.","had plunged to|the lowest point"],
+    ["b1","Visitor numbers then recovered strongly and hit a record high of 260,000 in 2025.","이후 방문객 수는 크게 회복해 2025년에 26만 명으로 최고치를 기록했다.","recovered strongly|hit a record high of"],
+    ["b2","Turning to transport, the car was used by 58% of visitors in 2025, more than all the other methods combined.","교통수단을 보면, 2025년에는 방문객의 58%가 자동차를 이용했는데, 이는 다른 모든 수단을 합친 것보다 많았다.","Turning to|more than all the other methods combined"],
+    ["b2","Around a third of people chose public transport, with buses (22%) proving more popular than trains (12%).","약 3분의 1은 대중교통을 택했으며, 버스(22%)가 기차(12%)보다 더 인기가 있었다.","Around a third of|proving more popular than"],
+    ["b2","Cycling was the least common option, at only 8%.","자전거는 8%에 그쳐 가장 드문 선택이었다.","the least common option"]
+  ]
+},
+
+{
+  id: "t1-mixed-04", type: "mixed", added: "2026-12-30",
+  prompt: "The pie chart below shows where food waste came from in a country in 2025, and the table shows the percentage of different foods bought by households that was thrown away in 2015 and 2025.",
+  charts: [{"kind":"pie","title":"Sources of food waste, 2025","labels":["Households","Restaurants & cafés","Food factories","Shops"],"data":[55,20,15,10]},{"kind":"table","title":"Food bought by households that was thrown away (%)","head":["Food","2015","2025"],"rows":[["Bread","32%","24%"],["Vegetables","28%","22%"],["Fruit","22%","18%"],["Dairy products","12%","7%"],["Meat and fish","10%","6%"]]}],
+  s: [
+    ["i","The pie chart illustrates the sources of food waste in a country in 2025, and the table shows how much of the food that households bought was thrown away in 2015 and 2025.","원 그래프는 2025년 한 나라에서 나온 음식물 쓰레기의 발생원을 보여 주고, 표는 2015년과 2025년에 가정에서 산 음식 중 얼마나 버려졌는지 보여 준다.","the sources of|was thrown away"],
+    ["o","Overall, households were responsible for more food waste than all other sources combined.","전반적으로 가정은 다른 모든 발생원을 합친 것보다 더 많은 음식물 쓰레기를 냈다.","were responsible for|than all other sources combined"],
+    ["o","However, families wasted a smaller proportion of every type of food in 2025 than they had ten years earlier.","하지만 2025년에 가정에서 버린 음식의 비율은 모든 종류에서 10년 전보다 낮았다.","a smaller proportion of|than they had ten years earlier"],
+    ["b1","In 2025, 55% of all food waste was produced in the home.","2025년에는 전체 음식물 쓰레기의 55%가 가정에서 나왔다.","was produced in the home"],
+    ["b1","Restaurants and cafés generated a fifth of the total, followed by food factories at 15%.","식당과 카페가 전체의 5분의 1을 배출했고, 식품 공장이 15%로 그 뒤를 이었다.","generated a fifth of|followed by"],
+    ["b1","Shops made the smallest contribution, accounting for only one tenth.","상점은 10분의 1만을 차지해 비중이 가장 작았다.","made the smallest contribution|accounting for"],
+    ["b2","According to the table, bread was the most frequently wasted item in both years, although the figure dropped from 32% to 24%.","표에 따르면 두 해 모두 빵이 가장 많이 버려진 품목이었지만, 그 수치는 32%에서 24%로 떨어졌다.","According to the table|the most frequently wasted item"],
+    ["b2","Vegetables and fruit showed smaller improvements, falling to 22% and 18% respectively.","채소와 과일은 개선 폭이 더 작아 각각 22%와 18%로 떨어졌다.","showed smaller improvements|respectively"],
+    ["b2","In contrast, people threw away relatively little meat and fish, and the proportion decreased further from 10% to just 6%.","반면 사람들은 고기와 생선은 비교적 적게 버렸으며, 그 비율은 10%에서 6%로 더 줄었다.","relatively little|decreased further"],
+    ["b2","The figure for dairy products was similarly low in 2025, at 7%, compared with 12% a decade before.","유제품의 수치도 2025년에 7%로 비슷하게 낮았으며, 10년 전에는 12%였다.","was similarly low|a decade before"]
+  ]
 }
 
 );
