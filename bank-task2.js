@@ -396,6 +396,44 @@
     ["b2","The money spent on these projects could arguably have been invested in hospitals, schools or public transport, which would benefit citizens every day rather than for a few weeks.","이런 사업에 쓴 돈은 병원, 학교, 대중교통에 투자될 수도 있었을 것이며, 그랬다면 몇 주가 아니라 매일 시민들에게 도움이 되었을 것이다.","could arguably have been invested in|rather than"],
     ["c","In conclusion, while hosting a major sporting event can boost tourism and transform neglected areas, I believe the huge financial risks and the problem of unused venues mean that the drawbacks generally outweigh the benefits, unless a country plans carefully how every facility will be used in the future.","결론적으로 대형 스포츠 행사 개최가 관광을 활성화하고 낙후된 지역을 바꿀 수 있지만, 나라가 모든 시설을 앞으로 어떻게 활용할지 신중하게 계획하지 않는 한, 막대한 재정 위험과 쓰이지 않는 경기장 문제 때문에 대체로 단점이 장점보다 크다고 나는 생각한다.","boost tourism|the drawbacks generally outweigh the benefits|unless"]
   ]
+},
+
+/* ───────── MEDIA (추가 2027-01-01) ───────── */
+{
+  id: "t2-media-02", topic: "media", qtype: "opinion", added: "2027-01-01",
+  prompt: "Some people believe that news organisations should be legally required to clearly label any content that has been created using artificial intelligence. To what extent do you agree or disagree?",
+  s: [
+    ["i","Now that artificial intelligence can produce convincing articles, images and even videos, it is becoming increasingly difficult for audiences to tell whether news content has been created by a person or a machine.","이제 인공지능이 그럴듯한 기사, 이미지, 심지어 영상까지 만들 수 있게 되면서, 독자들이 뉴스 콘텐츠를 사람이 만들었는지 기계가 만들었는지 구별하기가 점점 어려워지고 있다.","Now that|increasingly difficult for ... to tell whether"],
+    ["i","I strongly agree that news organisations should be legally required to label such content, although the rules need to be designed carefully.","나는 언론사가 이러한 콘텐츠에 표시를 하도록 법으로 의무화해야 한다는 데 강하게 동의하지만, 그 규칙은 신중하게 만들어야 한다고 생각한다.","be legally required to|need to be designed carefully"],
+    ["b1","The main reason for my view is that readers have a right to know how the information they receive has been produced.","내가 이렇게 생각하는 주된 이유는 독자에게 자신이 받는 정보가 어떻게 만들어졌는지 알 권리가 있기 때문이다.","The main reason for my view is that|have a right to know"],
+    ["b1","Although AI tools can summarise large amounts of data quickly, they can also make factual errors and present invented details with complete confidence.","AI 도구는 많은 양의 자료를 빠르게 요약할 수 있지만, 사실관계를 틀리거나 지어낸 내용을 아주 자신 있게 제시할 수도 있다.","summarise large amounts of data|present invented details with complete confidence"],
+    ["b1","If an article is clearly marked as machine-generated, readers can treat it with appropriate caution and check important claims against other sources.","기사에 기계가 만들었다는 표시가 분명히 되어 있으면, 독자는 그 기사를 적절히 조심해서 받아들이고 중요한 주장을 다른 출처와 대조해 볼 수 있다.","is clearly marked as|treat it with appropriate caution|check ... against"],
+    ["b1","Without such labels, a single undetected mistake could spread across social media within hours and damage public trust in journalism as a whole.","이런 표시가 없으면 발견되지 않은 실수 하나가 몇 시간 만에 소셜 미디어로 퍼져 언론 전체에 대한 대중의 신뢰를 해칠 수 있다.","spread across social media within hours|damage public trust in"],
+    ["b2","A second argument is that compulsory labelling would encourage news organisations to use AI more responsibly.","두 번째 논거는 의무적인 표시 제도가 언론사들이 AI를 더 책임감 있게 사용하도록 이끌 것이라는 점이다.","compulsory labelling|encourage ... to use ... more responsibly"],
+    ["b2","Editors who know that their audience will see which stories were produced automatically are more likely to ensure that every piece is checked by a human journalist before publication.","독자가 어떤 기사가 자동으로 만들어졌는지 보게 된다는 것을 아는 편집자는 모든 기사를 게재 전에 사람 기자가 확인하도록 할 가능성이 더 크다.","are more likely to ensure that|before publication"],
+    ["b2","Admittedly, some critics argue that labelling is unnecessary because almost all modern journalism involves some form of digital assistance, from spell-checkers to translation software.","물론 일부 비판자들은 맞춤법 검사기부터 번역 프로그램까지 거의 모든 현대 언론이 어떤 형태로든 디지털 도구의 도움을 받으므로 표시가 필요 없다고 주장한다.","Admittedly|some form of digital assistance|from ... to"],
+    ["b2","However, this problem can be solved by defining the rules precisely, so that only content largely created by AI must carry a label.","그러나 이 문제는 규칙을 정확히 정해서 주로 AI가 만든 콘텐츠에만 표시를 달게 하면 해결할 수 있다.","can be solved by defining|carry a label"],
+    ["c","In conclusion, I firmly believe that clear labels on AI-generated news are essential to protect both the accuracy of information and the credibility of the media, provided that the requirement focuses on content that is substantially produced by machines.","결론적으로 나는 AI가 만든 뉴스에 분명한 표시를 하는 것이 정보의 정확성과 언론의 신뢰성을 모두 지키는 데 꼭 필요하다고 굳게 믿는다. 단, 그 의무는 상당 부분 기계가 만든 콘텐츠에 초점을 맞춰야 한다.","are essential to protect|the credibility of the media|provided that"]
+  ]
+},
+
+/* ───────── TRANSPORT (추가 2027-01-01) ───────── */
+{
+  id: "t2-transport-02", topic: "transport", qtype: "discussion", added: "2027-01-01",
+  prompt: "Some people think that governments should spend money on building more roads to reduce traffic congestion, while others believe that investing in public transport is a better solution. Discuss both views and give your own opinion.",
+  s: [
+    ["i","Traffic congestion has become a daily frustration for commuters in many cities, and there is considerable debate about how governments should spend money to tackle it.","교통 체증은 많은 도시에서 통근자들이 매일 겪는 불만거리가 되었고, 정부가 이를 해결하기 위해 돈을 어떻게 써야 하는지를 두고 상당한 논쟁이 있다.","a daily frustration for|there is considerable debate about|tackle"],
+    ["i","While some argue that building more roads is the answer, I believe that investing in public transport is a far more effective long-term solution.","일부는 도로를 더 건설하는 것이 해답이라고 주장하지만, 나는 대중교통에 투자하는 것이 훨씬 더 효과적인 장기적 해결책이라고 생각한다.","is the answer|a far more effective long-term solution"],
+    ["b1","Those who support road building point out that many journeys, particularly in rural areas and suburbs, cannot easily be made by bus or train.","도로 건설을 지지하는 사람들은 특히 농촌 지역과 교외에서는 많은 이동을 버스나 기차로 쉽게 할 수 없다고 지적한다.","Those who support|point out that|cannot easily be made by"],
+    ["b1","For these people, wider roads and new bypasses can shorten journey times and make it easier to reach workplaces, schools and hospitals.","이런 사람들에게는 더 넓은 도로와 새 우회 도로가 이동 시간을 줄이고 직장, 학교, 병원에 가기 쉽게 해 줄 수 있다.","shorten journey times|make it easier to reach"],
+    ["b1","Better roads also benefit businesses, since delivery vans and lorries depend on them to transport goods efficiently.","더 나은 도로는 기업에도 이익이 되는데, 배달 차량과 화물차가 물건을 효율적으로 운송하려면 도로에 의존하기 때문이다.","benefit businesses|depend on them to"],
+    ["b2","On the other hand, opponents argue that new roads often fill up with traffic again within a few years, because faster routes encourage more people to drive.","반면 반대하는 사람들은 더 빠른 길이 더 많은 사람의 운전을 부추기기 때문에 새 도로가 몇 년 안에 다시 차로 가득 차는 경우가 많다고 주장한다.","fill up with traffic again|encourage more people to drive"],
+    ["b2","As a result, road building may simply move the problem elsewhere or delay it rather than solve it.","그 결과 도로 건설은 문제를 해결하기보다 다른 곳으로 옮기거나 미루기만 할 수도 있다.","move the problem elsewhere|rather than solve it"],
+    ["b2","By contrast, a reliable bus or rail network can carry far more passengers than a road of the same width, which takes large numbers of cars off the streets.","이와 달리 믿을 만한 버스나 철도망은 같은 폭의 도로보다 훨씬 많은 승객을 실어 나를 수 있어, 많은 차를 도로에서 줄여 준다.","can carry far more passengers than|takes ... off the streets"],
+    ["b2","Public transport also reduces air pollution and offers an affordable option for people who cannot drive, such as teenagers, elderly people and those on low incomes.","대중교통은 대기 오염도 줄이고, 십 대나 노인, 저소득층처럼 운전할 수 없는 사람들에게 저렴한 선택지를 제공한다.","offers an affordable option for|those on low incomes"],
+    ["b2","In my view, these benefits make it the wiser use of limited public funds, especially in densely populated cities.","내가 보기에 이러한 이점 때문에 특히 인구가 밀집한 도시에서는 대중교통이 한정된 공공 자금을 더 현명하게 쓰는 방법이다.","the wiser use of limited public funds|densely populated"],
+    ["c","In conclusion, although improved roads have a role to play, especially outside major cities, I am convinced that governments should prioritise public transport, as it addresses the causes of congestion rather than merely its symptoms.","결론적으로 개선된 도로도 특히 대도시 밖에서는 나름의 역할이 있지만, 나는 대중교통이 교통 체증의 증상만이 아니라 원인을 해결하므로 정부가 대중교통을 우선해야 한다고 확신한다.","have a role to play|prioritise|rather than merely its symptoms"]
+  ]
 }
 
 );

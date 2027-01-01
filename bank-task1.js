@@ -551,6 +551,44 @@
     ["b2","In contrast, people threw away relatively little meat and fish, and the proportion decreased further from 10% to just 6%.","반면 사람들은 고기와 생선은 비교적 적게 버렸으며, 그 비율은 10%에서 6%로 더 줄었다.","relatively little|decreased further"],
     ["b2","The figure for dairy products was similarly low in 2025, at 7%, compared with 12% a decade before.","유제품의 수치도 2025년에 7%로 비슷하게 낮았으며, 10년 전에는 12%였다.","was similarly low|a decade before"]
   ]
+},
+
+/* ───────── BAR CHART (추가 2027-01-01) ───────── */
+{
+  id: "t1-bar-05", type: "bar", added: "2027-01-01",
+  prompt: "The chart below shows the percentage of adults in a country who used five different online services in 2016 and 2026.",
+  charts: [{"kind":"bar","title":"Adults using online services (%)","yLabel":"% of adults","yMax":100,"x":["Banking","Shopping","Video calls","Streaming TV","Medical consultations"],"series":[{"name":"2016","data":[45,52,30,35,4]},{"name":"2026","data":[82,78,74,68,36]}]}],
+  s: [
+    ["i","The bar chart compares the proportion of adults in a country who used five types of online service in 2016 and 2026.","이 막대 그래프는 2016년과 2026년에 한 나라에서 다섯 가지 온라인 서비스를 이용한 성인의 비율을 비교한다.","compares the proportion of|types of online service"],
+    ["o","Overall, the use of every service increased considerably over the decade, with online banking becoming the most popular by 2026.","전반적으로 모든 서비스의 이용률이 10년 동안 상당히 늘었으며, 2026년에는 온라인 뱅킹이 가장 인기 있는 서비스가 되었다.","increased considerably over the decade|becoming the most popular"],
+    ["o","Online medical consultations remained the least common service in both years, despite showing the most dramatic relative growth.","온라인 진료는 상대적 증가 폭이 가장 컸음에도 두 해 모두 가장 적게 이용된 서비스로 남았다.","remained the least common|despite showing|relative growth"],
+    ["b1","In 2016, online shopping was the most widely used service, at 52%, followed by online banking at 45%.","2016년에는 온라인 쇼핑이 52%로 가장 널리 이용된 서비스였고, 온라인 뱅킹이 45%로 그 뒤를 이었다.","the most widely used|followed by"],
+    ["b1","Ten years later, however, banking had overtaken shopping, rising to 82%, while the figure for shopping reached 78%.","그러나 10년 뒤에는 뱅킹이 82%로 올라 쇼핑을 앞질렀고, 쇼핑의 수치는 78%에 이르렀다.","had overtaken|the figure for ... reached"],
+    ["b1","This means that roughly four in five adults carried out both activities online by the end of the period.","이는 기간 말에 성인 다섯 명 중 약 네 명이 두 활동을 모두 온라인으로 했다는 뜻이다.","roughly four in five|carried out"],
+    ["b2","Video calls saw the largest increase in percentage points, more than doubling from 30% to 74%.","화상 통화는 퍼센트포인트 기준으로 가장 크게 늘어, 30%에서 74%로 두 배 넘게 증가했다.","saw the largest increase in percentage points|more than doubling"],
+    ["b2","Streaming television also grew substantially, from just over a third of adults (35%) to 68%.","스트리밍 TV도 성인의 3분의 1이 조금 넘는 수준(35%)에서 68%로 크게 늘었다.","grew substantially|just over a third of"],
+    ["b2","Online medical consultations were used by only 4% of adults in 2016, but this proportion rose ninefold to 36% in 2026.","온라인 진료는 2016년에 성인의 4%만 이용했지만, 이 비율은 2026년에 36%로 아홉 배 늘었다.","were used by only|rose ninefold"],
+    ["b2","Nevertheless, this service was still used by far fewer people than any of the others.","그럼에도 이 서비스는 여전히 다른 어떤 서비스보다 훨씬 적은 사람이 이용했다.","far fewer people than|any of the others"]
+  ]
+},
+
+/* ───────── PIE CHART (추가 2027-01-01) ───────── */
+{
+  id: "t1-pie-05", type: "pie", added: "2027-01-01",
+  prompt: "The pie charts below show the sources of electricity generated in a country in 2006 and 2026.",
+  charts: [{"kind":"pie","title":"Electricity generation, 2006","labels":["Coal","Natural gas","Nuclear","Wind & solar","Hydroelectric","Other"],"data":[46,28,16,3,5,2]},{"kind":"pie","title":"Electricity generation, 2026","labels":["Coal","Natural gas","Nuclear","Wind & solar","Hydroelectric","Other"],"data":[8,30,14,38,6,4]}],
+  s: [
+    ["i","The two pie charts illustrate how electricity was produced in a particular country in 2006 and 2026.","이 두 원 그래프는 2006년과 2026년에 한 나라에서 전기가 어떤 방식으로 생산되었는지 보여 준다.","illustrate how ... was produced|a particular country"],
+    ["o","Overall, the country shifted dramatically away from coal towards wind and solar power, which became the largest source of electricity by the end of the period.","전반적으로 그 나라는 석탄에서 풍력·태양광으로 급격히 옮겨 갔고, 풍력·태양광은 기간 말에 가장 큰 전력원이 되었다.","shifted dramatically away from ... towards|the largest source of"],
+    ["o","In contrast, the shares of the other sources changed relatively little.","반면 다른 전력원들의 비중은 비교적 적게 변했다.","In contrast|changed relatively little"],
+    ["b1","In 2006, coal was by far the most important source, generating almost half (46%) of the country's electricity.","2006년에는 석탄이 단연 가장 중요한 전력원으로, 그 나라 전기의 거의 절반(46%)을 생산했다.","by far the most important|generating almost half"],
+    ["b1","Natural gas accounted for 28%, while nuclear power provided 16%.","천연가스는 28%를 차지했고, 원자력은 16%를 공급했다.","accounted for|while ... provided"],
+    ["b1","Wind and solar power played only a minor role, contributing just 3%, and hydroelectric power supplied a similarly small share of 5%.","풍력·태양광은 3%에 불과해 작은 역할만 했고, 수력도 5%로 비슷하게 작은 비중이었다.","played only a minor role|a similarly small share"],
+    ["b2","Twenty years later, the picture had changed completely.","20년 뒤에는 상황이 완전히 바뀌었다.","Twenty years later|the picture had changed"],
+    ["b2","The share of wind and solar power had risen to 38%, more than twelve times its 2006 level, whereas coal had fallen to only 8%.","풍력·태양광의 비중은 38%로 올라 2006년 수준의 12배가 넘었던 반면, 석탄은 8%로 떨어졌다.","more than twelve times its ... level|whereas ... had fallen to"],
+    ["b2","Natural gas remained the second largest source, with its share rising slightly to 30%.","천연가스는 여전히 두 번째로 큰 전력원이었으며, 그 비중은 30%로 약간 늘었다.","remained the second largest|rising slightly to"],
+    ["b2","Meanwhile, nuclear power dropped marginally to 14%, and hydroelectric power and other sources grew by one and two percentage points respectively.","한편 원자력은 14%로 소폭 줄었고, 수력과 기타 전력원은 각각 1퍼센트포인트와 2퍼센트포인트 늘었다.","dropped marginally|by one and two percentage points respectively"]
+  ]
 }
 
 );
